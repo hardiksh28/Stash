@@ -187,6 +187,30 @@ input[type=range]{padding:0;border:0;accent-color:var(--blue)}
 .made button{background:none;border:0;color:var(--ink);font-weight:800;text-decoration:underline wavy var(--pink);cursor:pointer;font-size:14px;padding:0}
 @media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.about{grid-template-columns:minmax(0,1fr);text-align:center}.about svg{max-width:150px;margin:0 auto}.links{justify-content:center}}
+/* what is stash */
+.whatis{margin-bottom:24px}
+.whatis h2{margin-bottom:6px}
+.wlead{font-size:18px;font-weight:600;margin:0 0 16px;max-width:760px}
+.wlead mark{background:var(--yel);color:#17161c;padding:0 6px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.feat{display:flex;gap:12px;align-items:flex-start;border:2.4px solid var(--ink);border-radius:16px;padding:12px;background:var(--bg)}
+.fic{flex:none;width:48px;height:48px;border-radius:14px;border:2.4px solid var(--ink);display:grid;place-items:center}
+.fic svg{width:30px;height:30px}
+.feat b{display:block;font-size:16px;line-height:1.25;margin-bottom:2px}
+.feat span{font-size:14px;color:var(--soft);line-height:1.35;display:block}
+.wpriv{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-weight:700;font-size:15px}
+.wpriv svg{flex:none;width:28px;height:28px}
+@media(max-width:960px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .whatis{margin-bottom:18px}
+  .wlead{font-size:16px;margin-bottom:12px}
+  .feats{gap:10px}
+  .feat{flex-direction:column;gap:8px;padding:10px}
+  .fic{width:40px;height:40px;border-radius:12px}.fic svg{width:24px;height:24px}
+  .feat b{font-size:15px}.feat span{font-size:13px}
+  .wpriv{font-size:13px;align-items:flex-start}.wpriv svg{width:24px;height:24px}
+}
+@media(max-width:340px){.feats{grid-template-columns:minmax(0,1fr)}.feat{flex-direction:row}}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.sheet,.bits,.disp.shake{animation:none}.btn,.toast,.icon{transition:none}}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}}
@@ -247,6 +271,13 @@ input[type=range]{padding:0;border:0;accent-color:var(--blue)}
       <svg class="sun" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" filter="url(#wob)"><circle cx="16" cy="16" r="6" fill="var(--yel)"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></svg>
     </button></div>
 </header>
+
+<section class="card whatis" id="whatis" aria-labelledby="wiTitle">
+  <h2 id="wiTitle">what's stash.?</h2>
+  <p class="wlead">Your bank balance isn't what you can spend. <b>stash.</b> keeps your bills and savings aside, then tells you what's <mark>actually safe to spend today</mark>, every day until payday.</p>
+  <div class="feats"><div class="feat"><span class="fic" style="background:#ffe14d"><svg viewBox="0 0 32 32" fill="none" stroke="#17161c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#fff"/><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="2" fill="#17161c"/></svg></span><div><b>Daily safe-to-spend</b><span>One number for today. It updates every time you spend.</span></div></div><div class="feat"><span class="fic" style="background:#ff9cc2"><svg viewBox="0 0 32 32" fill="none" stroke="#17161c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h18v26l-3-2-3 2-3-2-3 2-3-2-3 2z" fill="#fff"/><path d="M11 10h10M11 15h10M11 20h6"/></svg></span><div><b>Bills & savings first</b><span>Rent, EMIs and savings are kept out of reach automatically.</span></div></div><div class="feat"><span class="fic" style="background:#bfe7ff"><svg viewBox="0 0 32 32" fill="none" stroke="#17161c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3L7 18h8l-2 11 12-16h-8z" fill="#fff"/></svg></span><div><b>2-tap logging</b><span>Type the amount, tap a sticker, done. Or just check your bank balance.</span></div></div><div class="feat"><span class="fic" style="background:#d4f5bf"><svg viewBox="0 0 32 32" fill="none" stroke="#17161c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 27C2 18 5 6 12 6c2 0 3.5 1 4 2.5C16.5 7 18 6 20 6c7 0 10 12-4 21z" fill="#fff"/><path d="M11 15h3l2-3 2 6 2-3h2"/></svg></span><div><b>Bounce back</b><span>Expensive day? It rebalances the rest of the month. No guilt.</span></div></div></div>
+  <p class="wpriv"><svg viewBox="0 0 32 32" fill="none" stroke="#17161c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="14" width="18" height="14" rx="3" fill="#ffe14d"/><path d="M11 14V10a5 5 0 0110 0v4"/></svg><span>No sign-up · no bank login · free forever · your money data never leaves your phone</span></p>
+</section>
 
 <section class="card install hide" id="install" aria-labelledby="instTitle">
   <button class="x" id="instX" aria-label="Hide install guide">×</button>
@@ -375,7 +406,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--blue)}
       </div>
     </div>
   </div>
-  <p class="made">© 2026 stash. Made with chai. Your money data never leaves your phone. · v1.6 · <button id="showInstall">How to install</button></p>
+  <p class="made">© 2026 stash. Made with chai. Your money data never leaves your phone. · v1.7 · <button id="showInstall">How to install</button></p>
 </footer>
 </div>
 
@@ -516,7 +547,7 @@ function setupCalc(){const inc=+draft.pay||0,bills=sum(draft.bills),T=Math.max(0
   el.innerHTML=ab<0?`Your bills are ${esc(m(-ab))} more than your pay. That's an income gap, not a budgeting problem. stash. will show you the gap honestly instead of a daily limit that can't work.`
    :pool<0?`After bills you have ${esc(m(ab))}, so saving ${esc(m(T))} won't fit. Try a smaller savings amount.`
    :`Pay ${esc(m(inc))} − bills ${esc(m(bills))} − savings ${esc(m(T))} = <b>${esc(m(pool))}</b> to spend this cycle, about <b>${esc(m(pool/30))} a day</b>.`}
-function openSetup(){const ck0=cycle().ck;draft=JSON.parse(JSON.stringify({pay:S.inc[ck0]?S.inc[ck0].a:S.pay,payday:S.payday,cur:S.cur,saveAmt:S.saveAmt!=null?S.saveAmt:Math.round(S.pay*S.savePct/100),bills:S.bills}));drawSetup();
+function openSetup(){$("whatis").classList.toggle("hide",!!S.setup);const ck0=cycle().ck;draft=JSON.parse(JSON.stringify({pay:S.inc[ck0]?S.inc[ck0].a:S.pay,payday:S.payday,cur:S.cur,saveAmt:S.saveAmt!=null?S.saveAmt:Math.round(S.pay*S.savePct/100),bills:S.bills}));drawSetup();
   $("cancelSetup").classList.toggle("hide",!S.setup);$("exHint").classList.toggle("hide",S.setup);$("setup").classList.remove("hide");$("dash").classList.add("hide");$("fab").classList.add("hide");window.scrollTo(0,0)}
 $("setup").addEventListener("input",e=>{const t=e.target;
   if(t.id==="sPay")draft.pay=+t.value;else if(t.id==="sDay")draft.payday=+t.value;else if(t.id==="sCur")draft.cur=t.value;else if(t.id==="sPct"){draft.saveAmt=Math.round((+draft.pay||0)*(+t.value)/100);$("sSave").value=draft.saveAmt}
@@ -726,7 +757,7 @@ $("instX").onclick=()=>{$("install").classList.add("hide");try{localStorage.setI
 $("showInstall").onclick=()=>{$("install").classList.remove("hide");setCollapsed(false);try{localStorage.removeItem("stash-install-hide")}catch(e){}$("install").scrollIntoView({behavior:"smooth",block:"start"})};
 if(standalone)$("showInstall").classList.add("hide");
 
-function route(){if(!S.setup){openSetup();return}$("setup").classList.add("hide");$("dash").classList.remove("hide");$("fab").classList.remove("hide");render()}
+function route(){if(!S.setup){openSetup();return}$("whatis").classList.add("hide");$("setup").classList.add("hide");$("dash").classList.remove("hide");$("fab").classList.remove("hide");render()}
 route();
 setInterval(()=>{if(!$("dash").classList.contains("hide")&&$("veil").classList.contains("hide"))render()},60000);
 }
