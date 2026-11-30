@@ -223,7 +223,8 @@ input[type=range]{padding:0;border:0;accent-color:var(--blue)}
     <div id="billList"></div>
     <button class="btn ghost sm" id="addBill">+ Add a bill</button>
     <h3>3. How much do you want to save each payday?</h3>
-    <div class="row"><input type="range" id="sPct" min="0" max="50" step="5" style="flex:1"><b id="sPctOut" style="min-width:120px;text-align:right"></b></div>
+    <div class="row" style="align-items:flex-end"><label style="flex:1 1 180px">Save each payday<input id="sSave" type="number" inputmode="decimal" min="0" step="any"></label>
+      <div style="flex:2 1 260px"><div class="row" style="justify-content:space-between;font-size:14px;font-weight:700"><span>or slide to pick</span><b id="sPctOut"></b></div><input type="range" id="sPct" min="0" max="50" step="1" aria-label="Savings as a percent of pay"></div></div>
     <p class="hint">Savings come out first, before your daily spending is worked out. Start small if money's tight; you can change it anytime.</p>
     <div class="calc" id="sCalc"></div>
     <div class="row"><button class="btn" id="saveSetup">Show me my number</button><button class="btn ghost" id="cancelSetup">Cancel</button></div>
@@ -418,7 +419,7 @@ function calc(){
   const income=S.inc[ck]?S.inc[ck].a:S.pay;
   const billsTot=sum(S.bills);
   const unpaid=S.bills.filter(b=>!(b.paid&&b.paid[ck])),unpaidTot=sum(unpaid);
-  const T0=Math.round(income*S.savePct/100),cut=S.cuts[ck]||0,T=Math.max(0,T0-cut);
+  const T0=S.saveAmt!=null?Math.max(0,+S.saveAmt||0):Math.round(income*S.savePct/100),cut=S.cuts[ck]||0,T=Math.max(0,T0-cut);
   const moved=sum(S.moves.filter(m=>m.ck===ck));
   const afterBills=income-billsTot,pool=afterBills-T;
   const state=afterBills<0?"short":pool<0?"oversave":"ok";
@@ -446,18 +447,20 @@ function calc(){
 /* ---------- setup ---------- */
 $("sDay").innerHTML=Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}${[,"st","nd","rd"][(i+1)%10>3||[11,12,13].includes(i+1)?0:(i+1)%10]||"th"}</option>`).join("");
 function billLine(b,i){return `<div class="line"><input data-k="n" data-i="${i}" value="${esc(b.n)}" placeholder="e.g. Rent" aria-label="Bill name"><input data-k="a" data-i="${i}" type="number" inputmode="decimal" value="${esc(b.a)}" aria-label="Amount"><input class="day" data-k="day" data-i="${i}" type="number" min="1" max="31" value="${esc(b.day)}" aria-label="Due day"><button class="x" data-del="${i}" aria-label="Remove">×</button></div>`}
-function drawSetup(){$("billList").innerHTML=draft.bills.map(billLine).join("");$("sPay").value=draft.pay;$("sDay").value=draft.payday;$("sCur").value=draft.cur;$("sPct").value=draft.savePct;setupCalc()}
-function setupCalc(){const inc=+draft.pay||0,bills=sum(draft.bills),T=Math.round(inc*draft.savePct/100),ab=inc-bills,pool=ab-T;
+function drawSetup(){$("billList").innerHTML=draft.bills.map(billLine).join("");$("sPay").value=draft.pay;$("sDay").value=draft.payday;$("sCur").value=draft.cur;$("sSave").value=draft.saveAmt;$("sPct").value=draft.pay?Math.round(draft.saveAmt/draft.pay*100):0;setupCalc()}
+function setupCalc(){const inc=+draft.pay||0,bills=sum(draft.bills),T=Math.max(0,+draft.saveAmt||0),ab=inc-bills,pool=ab-T;
   const m=n=>{const c=S.cur;S.cur=draft.cur;const r=money(n);S.cur=c;return r};
-  $("sPctOut").textContent=`${draft.savePct}% · ${m(T)}`;
+  if(document.activeElement!==$("sPct"))$("sPct").value=inc?Math.round(T/inc*100):0;
+  $("sPctOut").textContent=inc?`${Math.round(T/inc*100)}% of your pay`:"";
   const el=$("sCalc");el.classList.toggle("bad",pool<0);
   el.innerHTML=ab<0?`Your bills are ${esc(m(-ab))} more than your pay. That's an income gap, not a budgeting problem. stash. will show you the gap honestly instead of a daily limit that can't work.`
    :pool<0?`After bills you have ${esc(m(ab))}, so saving ${esc(m(T))} won't fit. Try a smaller savings amount.`
    :`Pay ${esc(m(inc))} − bills ${esc(m(bills))} − savings ${esc(m(T))} = <b>${esc(m(pool))}</b> to spend this cycle, about <b>${esc(m(pool/30))} a day</b>.`}
-function openSetup(){draft=JSON.parse(JSON.stringify({pay:S.pay,payday:S.payday,cur:S.cur,savePct:S.savePct,bills:S.bills}));drawSetup();
+function openSetup(){draft=JSON.parse(JSON.stringify({pay:S.pay,payday:S.payday,cur:S.cur,saveAmt:S.saveAmt!=null?S.saveAmt:Math.round(S.pay*S.savePct/100),bills:S.bills}));drawSetup();
   $("cancelSetup").classList.toggle("hide",!S.setup);$("exHint").classList.toggle("hide",S.setup);$("setup").classList.remove("hide");$("dash").classList.add("hide");$("fab").classList.add("hide");window.scrollTo(0,0)}
 $("setup").addEventListener("input",e=>{const t=e.target;
-  if(t.id==="sPay")draft.pay=+t.value;else if(t.id==="sDay")draft.payday=+t.value;else if(t.id==="sCur")draft.cur=t.value;else if(t.id==="sPct")draft.savePct=+t.value;
+  if(t.id==="sPay")draft.pay=+t.value;else if(t.id==="sDay")draft.payday=+t.value;else if(t.id==="sCur")draft.cur=t.value;else if(t.id==="sPct"){draft.saveAmt=Math.round((+draft.pay||0)*(+t.value)/100);$("sSave").value=draft.saveAmt}
+  else if(t.id==="sSave"){draft.saveAmt=+t.value;$("sPct").value=draft.pay?Math.round(draft.saveAmt/draft.pay*100):0}
   else if(t.dataset.k){draft.bills[+t.dataset.i][t.dataset.k]=t.dataset.k==="n"?t.value:+t.value}setupCalc()});
 $("setup").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){draft.bills.splice(+b.dataset.del,1);drawSetup()}});
 $("addBill").onclick=()=>{draft.bills.push({id:uid(),n:"",a:0,day:1,paid:{}});drawSetup()};
@@ -481,7 +484,7 @@ function render(){
     $("hMeta").textContent=`After bills: ${money(k.afterBills)} · Savings goal: ${money(k.T)}`;
     $("hMood").textContent=`Saving ${money(k.T)} would leave nothing to live on. Saving ${money(sug)} is still a real win.`;
     $("hFix").innerHTML=`<button class="btn" id="fixSave" style="margin-bottom:12px">Save ${esc(money(sug))} instead</button>`;
-    $("fixSave").onclick=()=>{S.savePct=k.income?Math.floor(sug/k.income*100):0;persist();render()}}
+    $("fixSave").onclick=()=>{S.saveAmt=sug;persist();render()}}
   else{$("hNum").className="big";
     if(k.todayZero){$("hLbl").textContent="no-spend day";$("hNum").textContent=money(-k.spentToday<0?-k.spentToday:0);$("hMood").textContent="You picked today as a no-spend day to bounce back. You've got this."}
     else if(k.leftToday>=0){$("hLbl").textContent="safe to spend today";$("hNum").textContent=money(k.leftToday);
