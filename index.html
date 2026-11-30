@@ -388,6 +388,8 @@ function migrate(o){
 function persist(){clearTimeout(saveT);saveT=setTimeout(async()=>{
   try{localStorage.setItem("stash-v2",JSON.stringify(S))}catch(e){}
   if(docRef){try{await docRef.set({json:JSON.stringify(S),at:Date.now()})}catch(e){}}},400)}
+function flush(){clearTimeout(saveT);try{localStorage.setItem("stash-v2",JSON.stringify(S))}catch(e){}if(docRef){try{docRef.set({json:JSON.stringify(S),at:Date.now()})}catch(e){}}}
+window.addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
 try{const raw=localStorage.getItem("stash-v2")||localStorage.getItem("stash-v1");if(raw)S=Object.assign({},S,migrate(JSON.parse(raw)))}catch(e){}
 $("saveNote").textContent="Your money data is saved on this device only.";
 (async()=>{try{
@@ -460,7 +462,9 @@ $("setup").addEventListener("input",e=>{const t=e.target;
 $("setup").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){draft.bills.splice(+b.dataset.del,1);drawSetup()}});
 $("addBill").onclick=()=>{draft.bills.push({id:uid(),n:"",a:0,day:1,paid:{}});drawSetup()};
 $("saveSetup").onclick=()=>{draft.bills=draft.bills.filter(b=>b.n||+b.a).map(b=>({...b,day:Math.min(31,Math.max(1,+b.day||1)),paid:b.paid||{},id:b.id||uid()}));
-  Object.assign(S,draft);if(!S.setup){S.setup=true;S.setupAt=Date.now()}persist();route()};
+  const oldPay=S.pay;Object.assign(S,draft);if(!S.setup){S.setup=true;S.setupAt=Date.now()}
+  if(S.pay!==oldPay){const ck=cycle().ck;if(S.inc[ck])S.inc[ck].a=S.pay}
+  persist();route()};
 $("cancelSetup").onclick=route;$("editBtn").onclick=openSetup;
 
 /* ---------- dashboard ---------- */
