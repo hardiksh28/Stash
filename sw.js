@@ -1,5 +1,5 @@
 // stash. offline support: keeps the app working with no internet.
-const CACHE = "stash-v9";
+const CACHE = "stash-v10";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
