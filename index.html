@@ -153,6 +153,35 @@ input[type=range]{padding:0;border:0;accent-color:var(--blue)}
 .bits{position:fixed;pointer-events:none;z-index:30;font:900 22px/1 sans-serif;animation:pop .9s ease-out forwards}
 @keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
 .note{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
+/* install guide */
+.install{margin-bottom:24px}
+.install .x{position:absolute;top:10px;right:10px}
+.install h2{margin:0 44px 2px 0}
+.install .sub{margin:0 0 12px;font-weight:600;color:var(--soft)}
+.ostabs{display:inline-flex;gap:4px;background:var(--bg);border:2.4px solid var(--ink);border-radius:999px;padding:4px;margin-bottom:14px}
+.ostabs button{border:0;background:none;color:var(--ink);font-weight:800;border-radius:999px;min-height:38px;padding:0 16px;cursor:pointer}
+.ostabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{position:relative;border:2.4px dashed var(--ink);border-radius:16px;padding:14px 14px 14px 62px;min-height:84px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:14px;width:38px;height:38px;border-radius:50%;background:var(--yel);color:#17161c;border:2.4px solid var(--ink);display:grid;place-items:center;font:400 22px/1 "Rubik Doodle Shadow",cursive}
+.steps li:nth-child(2)::before{background:var(--pink)}.steps li:nth-child(3)::before{background:var(--grn)}
+.steps b{display:block;font-size:17px}.steps span{font-size:15px}
+.install .pc{margin:12px 0 0;font-size:14px;color:var(--soft);font-weight:600}
+/* footer */
+.foot{margin-top:40px}
+.about{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center}
+.about svg{width:100%;height:auto}
+.about h2{font-size:clamp(32px,4.5vw,44px);margin:0 0 4px}
+.about .role{font-weight:800;margin:0 0 8px}
+.about p{margin:0 0 10px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.links a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--card);border:2.4px solid var(--ink);border-radius:999px;padding:6px 14px;min-height:42px;font-weight:800;box-shadow:2px 2px 0 var(--blue)}
+.links a:hover{transform:rotate(-2deg)}
+.links svg{width:18px;height:18px}
+.made{text-align:center;color:var(--soft);font-weight:600;font-size:14px;margin:26px 0 0}
+.made button{background:none;border:0;color:var(--ink);font-weight:800;text-decoration:underline wavy var(--pink);cursor:pointer;font-size:14px;padding:0}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.about{grid-template-columns:minmax(0,1fr);text-align:center}.about svg{max-width:150px;margin:0 auto}.links{justify-content:center}}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.sheet,.bits,.disp.shake{animation:none}.btn,.toast,.icon{transition:none}}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}}
@@ -170,6 +199,15 @@ input[type=range]{padding:0;border:0;accent-color:var(--blue)}
       <svg class="sun" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" filter="url(#wob)"><circle cx="16" cy="16" r="6" fill="var(--yel)"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></svg>
     </button></div>
 </header>
+
+<section class="card install hide" id="install" aria-labelledby="instTitle">
+  <button class="x" id="instX" aria-label="Hide install guide">×</button>
+  <h2 id="instTitle">Get stash. on your phone</h2>
+  <p class="sub">No app store, totally free, takes 10 seconds. It opens like a real app and works offline.</p>
+  <div class="ostabs" role="tablist"><button role="tab" data-os="android" aria-selected="true">Android</button><button role="tab" data-os="ios" aria-selected="false">iPhone</button></div>
+  <ol class="steps" id="steps"></ol>
+  <p class="pc hide" id="instPc"></p>
+</section>
 
 <!-- SETUP -->
 <section id="setup" class="setup hide">
@@ -247,6 +285,47 @@ input[type=range]{padding:0;border:0;accent-color:var(--blue)}
   <p style="text-align:center;margin-top:10px"><button class="btn ghost" id="editBtn">Edit my money setup</button></p>
   <p class="note" id="saveNote"></p>
 </main>
+
+<footer class="foot">
+  <div class="card about">
+      <svg viewBox="0 0 200 220" role="img" aria-label="Cartoon avatar of Hardik" filter="url(#wob)">
+        <ellipse cx="100" cy="212" rx="70" ry="7" fill="var(--dot)"/>
+        <path d="M30 210c0-42 30-62 70-62s70 20 70 62z" fill="var(--yel)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M78 150l22 22 22-22" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M86 178v26M114 178v26" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="86" cy="206" r="3" fill="var(--ink)"/><circle cx="114" cy="206" r="3" fill="var(--ink)"/>
+        <rect x="88" y="128" width="24" height="24" rx="8" fill="#f1c39b" stroke="var(--ink)" stroke-width="4"/>
+        <ellipse cx="44" cy="86" rx="10" ry="13" fill="#f1c39b" stroke="var(--ink)" stroke-width="4"/>
+        <ellipse cx="156" cy="86" rx="10" ry="13" fill="#f1c39b" stroke="var(--ink)" stroke-width="4"/>
+        <ellipse cx="100" cy="84" rx="54" ry="56" fill="#f6cfa8" stroke="var(--ink)" stroke-width="4"/>
+        <path d="M46 78c-6-34 18-58 54-58 30 0 56 16 56 50-12-4-22-14-28-26-12 14-34 22-58 20-6 6-14 10-24 14z" fill="#2a2230" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M70 28c6-10 18-14 26-12" stroke="#5a4a63" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <circle cx="78" cy="88" r="15" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <circle cx="122" cy="88" r="15" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <path d="M93 88h14" stroke="var(--ink)" stroke-width="4"/>
+        <circle cx="79" cy="89" r="4.5" fill="var(--ink)"/><circle cx="121" cy="89" r="4.5" fill="var(--ink)"/>
+        <circle cx="81" cy="87" r="1.6" fill="#fff"/><circle cx="123" cy="87" r="1.6" fill="#fff"/>
+        <ellipse cx="66" cy="110" rx="9" ry="5" fill="var(--pink)" opacity=".8"/><ellipse cx="134" cy="110" rx="9" ry="5" fill="var(--pink)" opacity=".8"/>
+        <path d="M86 114c8 10 20 10 28 0" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+        <g transform="translate(150 150) rotate(12)"><circle cx="16" cy="16" r="15" fill="var(--yel)" stroke="var(--ink)" stroke-width="4"/><text x="16" y="22" text-anchor="middle" font-size="17" font-weight="900" font-family="sans-serif" fill="#17161c">₹</text></g>
+        <path d="M24 40l4 10 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="var(--pink)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    <div>
+      <p class="lbl">designed & developed by</p>
+      <h2>Hardik Sharma</h2>
+      <p class="role">Full stack engineer · AI / LLM apps · Jaipur, India</p>
+      <p>Hey! I'm a B.Tech CSE student at JECRC, Jaipur (class of 2027) who loves building products end to end, from the database to the doodles. I've shipped ApplyJi, a job tracker SaaS used by 100+ people, plus AI projects like DevAtlas (an AI mentor with RAG) and MergeMate (an autonomous GitHub coding agent).</p>
+      <p>I built stash. because running out of money before payday shouldn't be a thing. Open to remote roles and fun collabs.</p>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/hardiksharma06" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 10v7M7 7v.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M11 17v-4a2.5 2.5 0 015 0v4M11 10v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>LinkedIn</a>
+        <a href="#" id="xLink" class="hide" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg>X</a>
+        <a href="https://github.com/hardiksh28" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5M15 22v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 00-6 0C6.8 3.8 5.8 4.1 5.8 4.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004.4 10.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>GitHub</a>
+        <a href="https://hardiksharma.in" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>hardiksharma.in</a>
+      </div>
+    </div>
+  </div>
+  <p class="made">© 2026 stash. Made with chai in Jaipur. Your money data never leaves your phone. · <button id="showInstall">How to install</button></p>
+</footer>
 </div>
 
 <button class="fab hide" id="fab" aria-label="Log a spend">+</button>
@@ -553,9 +632,27 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;
 $("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$("installBtn").classList.add("hide")};
 window.addEventListener("appinstalled",()=>$("installBtn").classList.add("hide"));
 try{const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);let seen=false;try{seen=localStorage.getItem("stash-ioshint")==="1"}catch(e){}
-  if(ios&&!sa&&!seen&&!/claude/.test(location.hostname))setTimeout(()=>$("iosHint").classList.remove("hide"),2500)}catch(e){}
+  void seen}catch(e){}
 $("iosX").onclick=()=>{$("iosHint").classList.add("hide");try{localStorage.setItem("stash-ioshint","1")}catch(e){}};
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude/.test(location.hostname)){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+
+/* ---------- install guide + footer ---------- */
+const X_URL=""; // add your X profile link here, e.g. "https://x.com/yourhandle"
+if(X_URL){$("xLink").href=X_URL;$("xLink").classList.remove("hide")}
+const STEPS={android:[["Open in Chrome","Open this page in Chrome on your phone."],["Tap the ⋮ menu","Top right corner. (Or tap Add to home screen at the top of stash. if you see it.)"],["Tap Install app","Or Add to home screen, then Install. The pig icon lands on your home screen."]],
+  ios:[["Open in Safari","Open this page in Safari on your iPhone."],["Tap Share","The square with an arrow pointing up, at the bottom of the screen."],["Add to Home Screen","Scroll down, tap Add to Home Screen, then Add. Done!"]]};
+function showOS(os){document.querySelectorAll(".ostabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.os===os));
+  $("steps").innerHTML=STEPS[os].map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join("")}
+document.querySelector(".ostabs").addEventListener("click",e=>{const b=e.target.closest("[data-os]");if(b)showOS(b.dataset.os)});
+const UA=navigator.userAgent,isIOS=/iphone|ipad|ipod/i.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),isPhone=isIOS||/android/i.test(UA);
+showOS(isIOS?"ios":"android");
+if(!isPhone&&/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)){$("instPc").textContent=`On a computer right now? Open ${location.host} on your phone to install it.`;$("instPc").classList.remove("hide")}
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+let instHidden=false;try{instHidden=localStorage.getItem("stash-install-hide")==="1"}catch(e){}
+if(!standalone&&!instHidden)$("install").classList.remove("hide");
+$("instX").onclick=()=>{$("install").classList.add("hide");try{localStorage.setItem("stash-install-hide","1")}catch(e){}toast("Hidden. Tap \"How to install\" at the bottom to bring it back.")};
+$("showInstall").onclick=()=>{$("install").classList.remove("hide");try{localStorage.removeItem("stash-install-hide")}catch(e){}$("install").scrollIntoView({behavior:"smooth",block:"start"})};
+if(standalone)$("showInstall").classList.add("hide");
 
 function route(){if(!S.setup){openSetup();return}$("setup").classList.add("hide");$("dash").classList.remove("hide");$("fab").classList.remove("hide");render()}
 route();
