@@ -375,7 +375,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--blue)}
       </div>
     </div>
   </div>
-  <p class="made">© 2026 stash. Made with chai. Your money data never leaves your phone. · v1.5 · <button id="showInstall">How to install</button></p>
+  <p class="made">© 2026 stash. Made with chai. Your money data never leaves your phone. · v1.6 · <button id="showInstall">How to install</button></p>
 </footer>
 </div>
 
@@ -453,6 +453,16 @@ $("saveNote").textContent="Your money data is saved on this device only.";
   $("saveNote").textContent="Saved privately to your Claude account.";
 }catch(e){}})();
 
+/* ---------- anonymous usage events (no amounts, no personal data) ---------- */
+function track(name,data){try{if(window.va)window.va("event",data?{name,data}:{name})}catch(e){}}
+try{const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  const first=+localStorage.getItem("stash-first")||0,today=new Date().toDateString(),last=localStorage.getItem("stash-lastday");
+  if(!first)localStorage.setItem("stash-first",Date.now());
+  if(last&&last!==today)track("Returned",{mode:sa?"app":"browser"});
+  localStorage.setItem("stash-lastday",today);
+  if(sa)track("Opened installed app");
+}catch(e){}
+
 /* ---------- pay cycle ---------- */
 function payDate(y,m){const dim=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(S.payday,dim))}
 function cycle(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
@@ -515,7 +525,7 @@ $("setup").addEventListener("input",e=>{const t=e.target;
 $("setup").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){draft.bills.splice(+b.dataset.del,1);drawSetup()}});
 $("addBill").onclick=()=>{draft.bills.push({id:uid(),n:"",a:0,day:1,paid:{}});drawSetup()};
 $("saveSetup").onclick=()=>{draft.bills=draft.bills.filter(b=>b.n||+b.a).map(b=>({...b,day:Math.min(31,Math.max(1,+b.day||1)),paid:b.paid||{},id:b.id||uid()}));
-  Object.assign(S,draft);if(!S.setup){S.setup=true;S.setupAt=Date.now()}
+  const wasSetup=S.setup;Object.assign(S,draft);if(!S.setup){S.setup=true;S.setupAt=Date.now()}track(wasSetup?"Edited setup":"Finished setup",{bills:String(S.bills.length)});
   {const ck=cycle().ck;if(S.inc[ck])S.inc[ck].a=S.pay}
   persist();route()};
 $("cancelSetup").onclick=route;$("editBtn").onclick=openSetup;
@@ -604,7 +614,7 @@ $("bOpts").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(
   if(b.dataset.r==="zero"){const d=new Date(k.c.t);d.setDate(d.getDate()+1);(S.zero[k.ck]=S.zero[k.ck]||[]).push(key(d));toast("Tomorrow's a no-spend day. You've got this.")}
   else if(b.dataset.r==="save"){S.cuts[k.ck]=(S.cuts[k.ck]||0)+Math.max(0,-k.leftToday);toast("Covered from savings this time.")}
   else toast("Spread across the rest of the cycle.");
-  S.recov[k.tk]=b.dataset.r;persist();render()});
+  S.recov[k.tk]=b.dataset.r;track("Bounce back",{choice:b.dataset.r});persist();render()});
 $("nudges").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,k=calc();
   if(a==="payYes"){S.inc[k.ck]={a:S.pay,t:Date.now()};toast(`Pay confirmed. New cycle, fresh start.`)}
   else if(a==="payDiff")return openSheet("inc");
@@ -654,7 +664,7 @@ function confetti(x,y){if(matchMedia("(prefers-reduced-motion: reduce)").matches
   for(let i=0;i<16;i++){const b=document.createElement("span");b.className="bits";b.textContent=sh[i%5];b.style.color=co[i%5];b.style.left=x+"px";b.style.top=y+"px";
     const a=Math.random()*Math.PI*2,r=60+Math.random()*90;b.style.setProperty("--dx",Math.cos(a)*r+"px");b.style.setProperty("--dy",Math.sin(a)*r-40+"px");document.body.appendChild(b);setTimeout(()=>b.remove(),950)}}
 function logSpend(a,c,note,el){buzz(20);const dt=new Date();dt.setDate(dt.getDate()-when);
-  lastAdd={id:uid(),a,c,note,d:key(dt),t:Date.now()};S.tx.push(lastAdd);lastDel=null;persist();closeSheet();render();
+  lastAdd={id:uid(),a,c,note,d:key(dt),t:Date.now()};track("Logged spend",{category:c});S.tx.push(lastAdd);lastDel=null;persist();closeSheet();render();
   if(el){const r=el.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2)}
   const k=calc();toast(when?`${money(a)} on ${c} logged for yesterday`:k.leftToday>=0?`${money(a)} on ${c}. ${money(k.leftToday)} still safe today`:`${money(a)} on ${c}. A bit over; it's fixable.`,true)}
 $("fab").onclick=()=>openSheet();$("heroLog").onclick=()=>openSheet();$("shX").onclick=closeSheet;
@@ -667,7 +677,7 @@ $("stick").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;const
 $("goBtn").onclick=()=>{const v=parseFloat(amtStr);if(!(v>=0)||amtStr==="")return shake("Type an amount first");const k=calc(),now=Date.now();
   if(mode==="move"){if(!(v>0))return shake("Type an amount first");S.moves.push({a:v,t:now,ck:k.ck});persist();closeSheet();render();toast(`${money(v)} saved for real.`);return}
   if(mode==="inc"){S.inc[k.ck]={a:v,t:now};persist();closeSheet();render();toast("Pay updated. Your daily number has been recalculated.");return}
-  if(mode==="bal"){const first=!S.bal,exp=k.est;S.bal={v,at:now};persist();
+  if(mode==="bal"){const first=!S.bal,exp=k.est;track("Checked balance");S.bal={v,at:now};persist();
     if(first){closeSheet();render();toast("Got it. From now on I'll spot anything you forget to log.");return}
     const gap=Math.round(exp-v);
     if(gap>Math.max(50,exp*0.005)){$("shRes").innerHTML=`<div class="res">Your bank has <b>${esc(money(gap))}</b> less than I expected. That's probably spending you didn't log, and that's fine.<div class="row"><button class="btn sm" id="logGap">Add it as "untracked"</button><button class="btn sm ghost" id="skipGap">Ignore</button></div></div>`;
@@ -689,7 +699,7 @@ let deferred=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").classList.remove("hide");$("installNow").classList.remove("hide")});
 $("installNow").onclick=()=>$("installBtn").click();
 $("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$("installBtn").classList.add("hide");$("installNow").classList.add("hide")};
-window.addEventListener("appinstalled",()=>{$("installBtn").classList.add("hide");$("install").classList.add("hide")});
+window.addEventListener("appinstalled",()=>{track("Installed app");$("installBtn").classList.add("hide");$("install").classList.add("hide")});
 try{const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);let seen=false;try{seen=localStorage.getItem("stash-ioshint")==="1"}catch(e){}
   void seen}catch(e){}
 $("iosX").onclick=()=>{$("iosHint").classList.add("hide");try{localStorage.setItem("stash-ioshint","1")}catch(e){}};
@@ -721,5 +731,7 @@ route();
 setInterval(()=>{if(!$("dash").classList.contains("hide")&&$("veil").classList.contains("hide"))render()},60000);
 }
 </script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
