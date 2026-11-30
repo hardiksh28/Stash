@@ -325,7 +325,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--blue)}
       </div>
     </div>
   </div>
-  <p class="made">© 2026 stash. Made with chai. Your money data never leaves your phone. · <button id="showInstall">How to install</button></p>
+  <p class="made">© 2026 stash. Made with chai. Your money data never leaves your phone. · v1.4 · <button id="showInstall">How to install</button></p>
 </footer>
 </div>
 
@@ -456,7 +456,7 @@ function setupCalc(){const inc=+draft.pay||0,bills=sum(draft.bills),T=Math.max(0
   el.innerHTML=ab<0?`Your bills are ${esc(m(-ab))} more than your pay. That's an income gap, not a budgeting problem. stash. will show you the gap honestly instead of a daily limit that can't work.`
    :pool<0?`After bills you have ${esc(m(ab))}, so saving ${esc(m(T))} won't fit. Try a smaller savings amount.`
    :`Pay ${esc(m(inc))} − bills ${esc(m(bills))} − savings ${esc(m(T))} = <b>${esc(m(pool))}</b> to spend this cycle, about <b>${esc(m(pool/30))} a day</b>.`}
-function openSetup(){draft=JSON.parse(JSON.stringify({pay:S.pay,payday:S.payday,cur:S.cur,saveAmt:S.saveAmt!=null?S.saveAmt:Math.round(S.pay*S.savePct/100),bills:S.bills}));drawSetup();
+function openSetup(){const ck0=cycle().ck;draft=JSON.parse(JSON.stringify({pay:S.inc[ck0]?S.inc[ck0].a:S.pay,payday:S.payday,cur:S.cur,saveAmt:S.saveAmt!=null?S.saveAmt:Math.round(S.pay*S.savePct/100),bills:S.bills}));drawSetup();
   $("cancelSetup").classList.toggle("hide",!S.setup);$("exHint").classList.toggle("hide",S.setup);$("setup").classList.remove("hide");$("dash").classList.add("hide");$("fab").classList.add("hide");window.scrollTo(0,0)}
 $("setup").addEventListener("input",e=>{const t=e.target;
   if(t.id==="sPay")draft.pay=+t.value;else if(t.id==="sDay")draft.payday=+t.value;else if(t.id==="sCur")draft.cur=t.value;else if(t.id==="sPct"){draft.saveAmt=Math.round((+draft.pay||0)*(+t.value)/100);$("sSave").value=draft.saveAmt}
@@ -465,8 +465,8 @@ $("setup").addEventListener("input",e=>{const t=e.target;
 $("setup").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){draft.bills.splice(+b.dataset.del,1);drawSetup()}});
 $("addBill").onclick=()=>{draft.bills.push({id:uid(),n:"",a:0,day:1,paid:{}});drawSetup()};
 $("saveSetup").onclick=()=>{draft.bills=draft.bills.filter(b=>b.n||+b.a).map(b=>({...b,day:Math.min(31,Math.max(1,+b.day||1)),paid:b.paid||{},id:b.id||uid()}));
-  const oldPay=S.pay;Object.assign(S,draft);if(!S.setup){S.setup=true;S.setupAt=Date.now()}
-  if(S.pay!==oldPay){const ck=cycle().ck;if(S.inc[ck])S.inc[ck].a=S.pay}
+  Object.assign(S,draft);if(!S.setup){S.setup=true;S.setupAt=Date.now()}
+  {const ck=cycle().ck;if(S.inc[ck])S.inc[ck].a=S.pay}
   persist();route()};
 $("cancelSetup").onclick=route;$("editBtn").onclick=openSetup;
 

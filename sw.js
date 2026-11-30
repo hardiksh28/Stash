@@ -1,5 +1,5 @@
 // stash. offline support: keeps the app working with no internet.
-const CACHE = "stash-v5";
+const CACHE = "stash-v6";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -22,7 +22,7 @@ self.addEventListener("fetch", e => {
   // Pages: try the network first so updates show up, fall back to the cached app offline.
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req)
+      fetch(new Request(req.url, { cache: "no-cache" }))
         .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put("./", copy)); return res; })
         .catch(() => caches.match("./"))
     );
