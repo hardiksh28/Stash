@@ -187,6 +187,13 @@ input[type=range]{padding:0;border:0;accent-color:var(--blue)}
 .made button{background:none;border:0;color:var(--ink);font-weight:800;text-decoration:underline wavy var(--pink);cursor:pointer;font-size:14px;padding:0}
 @media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.about{grid-template-columns:minmax(0,1fr);text-align:center}.about svg{max-width:150px;margin:0 auto}.links{justify-content:center}}
+/* in-app browser banner */
+.inapp{margin-bottom:22px}
+.iatitle{font-weight:800;font-size:19px;margin:0 0 6px}
+.iatext{margin:0 0 10px;font-weight:600}
+.iasteps{margin:0 0 14px;padding-left:22px;font-weight:600}
+.iasteps li{margin:3px 0}
+.inapp a.btn{text-decoration:none;display:inline-flex;align-items:center}
 /* what is stash */
 .whatis{margin-bottom:24px}
 .whatis h2{margin-bottom:6px}
@@ -279,6 +286,13 @@ if(STASH_PH.key){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.
       <svg class="sun" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" filter="url(#wob)"><circle cx="16" cy="16" r="6" fill="var(--yel)"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></svg>
     </button></div>
 </header>
+
+<section class="card y inapp hide" id="inapp" role="alert">
+  <p class="iatitle">📲 You're inside <span id="iaApp">Instagram</span>'s browser</p>
+  <p class="iatext" id="iaText">It can't install stash. and may forget your setup. Open it in your phone's browser to keep it.</p>
+  <ol class="iasteps" id="iaSteps"></ol>
+  <div class="row"><a class="btn" id="iaOpen" href="#">Open in Chrome</a><button class="btn ghost" id="iaCopy">Copy link</button></div>
+</section>
 
 <section class="card whatis" id="whatis" aria-labelledby="wiTitle">
   <h2 id="wiTitle">what's stash.?</h2>
@@ -421,7 +435,7 @@ if(STASH_PH.key){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.
       </div>
     </div>
   </div>
-  <p class="made">© 2026 stash. Made with chai. Your money data never leaves your phone. · v1.9 · <button id="showInstall">How to install</button></p>
+  <p class="made">© 2026 stash. Made with chai. Your money data never leaves your phone. · v2.0 · <button id="showInstall">How to install</button></p>
 </footer>
 </div>
 
@@ -819,6 +833,29 @@ $("rGo").onclick=()=>{const raw=$("rCode").value.trim();const msg=$("rMsg");msg.
   S=Object.assign(JSON.parse(JSON.stringify(EXAMPLE)),migrate(data));S.setup=true;persist();flush();closeRestore();track("Backup restored");route();
   toast(`Restored. ${S.tx.length} spend${S.tx.length===1?"":"s"} and your setup are back.`)};
 $("rCode").addEventListener("input",()=>{pendingRestore=null});
+
+/* ---------- in-app browser (Instagram, Facebook, LinkedIn...) ---------- */
+try{
+  const ua=navigator.userAgent||"";
+  const app=/Instagram/i.test(ua)?"Instagram":/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua)?"Facebook":/LinkedInApp/i.test(ua)?"LinkedIn":/Snapchat/i.test(ua)?"Snapchat":/\bLine\//i.test(ua)?"LINE":null;
+  if(app){
+    const android=/Android/i.test(ua);
+    const q=location.search||"?utm_source="+app.toLowerCase();
+    const clean=location.host+location.pathname+q;
+    $("iaApp").textContent=app;
+    $("iaSteps").innerHTML=android
+      ?"<li>Tap <b>Open in Chrome</b> below.</li><li>If nothing happens, tap <b>⋮</b> (top right) → <b>Open in Chrome</b>.</li>"
+      :"<li>Tap <b>⋯</b> (top right).</li><li>Choose <b>Open in external browser</b> (or <b>Open in Safari</b>).</li><li>No option? Tap <b>Copy link</b>, open Safari and paste.</li>";
+    const open=$("iaOpen");
+    if(android){open.href="intent://"+clean+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent("https://"+clean)+";end";}
+    else open.classList.add("hide");
+    open.addEventListener("click",()=>track("Tapped open in browser",{app}));
+    $("iaCopy").onclick=async()=>{const link="https://"+clean;try{await navigator.clipboard.writeText(link);toast("Link copied. Paste it in Safari or Chrome.")}catch(e){toast(link)}track("Copied link from in-app browser",{app})};
+    $("inapp").classList.remove("hide");
+    $("install").classList.add("hide");
+    track("Opened in in-app browser",{app,os:android?"android":"ios"});
+  }
+}catch(e){}
 
 function route(){if(!S.setup){openSetup();return}$("whatis").classList.add("hide");$("setup").classList.add("hide");$("dash").classList.remove("hide");$("fab").classList.remove("hide");render()}
 route();
