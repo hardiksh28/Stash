@@ -71,6 +71,11 @@
    "source": "/wa",
    "destination": "/?utm_source=whatsapp&utm_campaign=launch",
    "permanent": false
+  },
+  {
+   "source": "/reddit",
+   "destination": "/?utm_source=reddit&utm_campaign=launch",
+   "permanent": false
   }
  ]
 }
