@@ -39,6 +39,15 @@
      "value": "application/manifest+json"
     }
    ]
+  },
+  {
+   "source": "/sitemap.xml",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "application/xml; charset=utf-8"
+    }
+   ]
   }
  ],
  "redirects": [
@@ -77,5 +86,7 @@
    "destination": "/?utm_source=reddit&utm_campaign=launch",
    "permanent": false
   }
- ]
+ ],
+ "cleanUrls": true,
+ "trailingSlash": false
 }

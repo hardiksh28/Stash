@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Spending Limit Calculator (India) – How Much Can I Spend Per Day? | stash.</title>
+<meta name="description" content="Free daily spending limit calculator for India. Enter your salary, bills, EMIs, savings and payday to see exactly how much you can spend per day until your next salary.">
+<link rel="canonical" href="https://stash-sigma-bice.vercel.app/daily-spending-calculator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Hardik Sharma">
+<meta name="theme-color" content="#ffe14d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="stash.">
+<meta property="og:title" content="Daily Spending Limit Calculator (India): how much can I spend per day?">
+<meta property="og:description" content="Salary − bills − EMIs − savings, split across the days till payday. Free, instant, no sign-up.">
+<meta property="og:url" content="https://stash-sigma-bice.vercel.app/daily-spending-calculator">
+<meta property="og:image" content="https://stash-sigma-bice.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@hardikhs2806">
+<meta name="twitter:image" content="https://stash-sigma-bice.vercel.app/og.png">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Doodle+Shadow&family=Shantell+Sans:wght@400..800&display=swap" rel="stylesheet">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Daily Spending Limit Calculator", "url": "https://stash-sigma-bice.vercel.app/daily-spending-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "inLanguage": "en-IN", "author": {"@type": "Person", "name": "Hardik Sharma", "url": "https://hardiksharma.in"}, "description": "Calculate how much you can spend per day until payday after bills, EMIs and savings."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate how much I can spend per day?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract your monthly bills, EMIs and savings goal from your take-home salary, subtract anything already spent this pay cycle, then divide by the number of days left until your next payday."}}, {"@type": "Question", "name": "Should I divide my budget by 30 days?", "acceptedAnswer": {"@type": "Answer", "text": "Only if your pay cycle is exactly 30 days. Months have 28 to 31 days, and if you start mid-month you have fewer days left. Dividing by the real number of days until payday gives a more accurate daily limit."}}, {"@type": "Question", "name": "Should savings come before or after my daily limit?", "acceptedAnswer": {"@type": "Answer", "text": "Before. Take savings out first, then work out your daily limit from what's left. Saving whatever remains at the end of the month rarely works."}}, {"@type": "Question", "name": "Are EMIs counted as bills?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. EMIs, rent, insurance and subscriptions are fixed payments that leave your account regardless, so they should never be part of your spending money."}}, {"@type": "Question", "name": "What if I overspend one day?", "acceptedAnswer": {"@type": "Answer", "text": "Recalculate. The extra is spread over the remaining days, so each day's limit drops slightly. That keeps your money lasting until payday."}}, {"@type": "Question", "name": "Is there an app that tracks my daily limit automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. stash. is a free web app that recalculates your daily spending limit every time you log a spend, with no sign-up or bank login."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "stash.", "item": "https://stash-sigma-bice.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Daily spending calculator", "item": "https://stash-sigma-bice.vercel.app/daily-spending-calculator"}]}]</script>
+<style>
+:root{--bg:#fffdf5;--ink:#17161c;--soft:#4d4a57;--dot:#d9d4c4;--card:#fff;--yel:#ffe14d;--pink:#ff9cc2;--blue:#3d5afe;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22520%22%20height%3D%22520%22%20viewBox%3D%220%200%20520%20520%22%20fill%3D%22none%22%20stroke%3D%22%2317161c%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cg%20transform%3D%22translate%2840%2040%29%20rotate%28-12%29%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%2220%22%20fill%3D%22%23ffe14d%22/%3E%3Cpath%20d%3D%22M14%2012h16M14%2019h16M20%2012c8%200%208%2012%200%2012h-5l12%2011%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28200%2030%29%22%3E%3Cpath%20d%3D%22M20%202l5%2013%2014%201-11%209%204%2014-12-8-12%208%204-14-11-9%2014-1z%22%20fill%3D%22%23ff9cc2%22/%3E%3C/g%3E%20%3Cpath%20d%3D%22M330%2060c10-14%2020%2014%2030%200s20%2014%2030%200%2020%2014%2030%200%22%20stroke%3D%22%233d5afe%22/%3E%20%3Cg%20transform%3D%22translate%28440%20120%29%20rotate%2810%29%22%3E%3Cpath%20d%3D%22M20%2036C-6%2018%204-2%2020%2010%2036-2%2046%2018%2020%2036z%22%20fill%3D%22%23ff9cc2%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28120%20150%29%20rotate%288%29%22%3E%3Cpath%20d%3D%22M22%200L6%2024h12l-6%2020%2020-28H20z%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28270%20170%29%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2264%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23d8f5b8%22%20transform%3D%22rotate%28-8%29%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2214%22%20r%3D%228%22%20transform%3D%22rotate%28-8%29%22/%3E%3Cpath%20d%3D%22M6%206h6M50%2026h6%22%20transform%3D%22rotate%28-8%29%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28410%20260%29%22%3E%3Cpath%20d%3D%22M14%200v28M0%2014h28M4%204l20%2020M24%204L4%2024%22%20stroke%3D%22%233d5afe%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%2830%20280%29%22%3E%3Cpath%20d%3D%22M20%2050V24M20%2030c-14%200-18-12-18-20%2012%200%2018%208%2018%2020zM20%2026c0-12%208-20%2020-20%200%2010-6%2020-20%2020z%22%20fill%3D%22%239be15d%22/%3E%3Cpath%20d%3D%22M6%2050h28%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28170%20300%29%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%2220%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2218%22%20r%3D%221.5%22%20fill%3D%22%2317161c%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2218%22%20r%3D%221.5%22%20fill%3D%22%2317161c%22/%3E%3Cpath%20d%3D%22M12%2027c5%207%2015%207%2020%200%22/%3E%3C/g%3E%20%3Cpath%20d%3D%22M300%20330c-20-30%2040-40%2030-10s-40%2020-30-10%22%20stroke%3D%22%23ff9cc2%22/%3E%20%3Cg%20transform%3D%22translate%28360%20380%29%20rotate%28-6%29%22%3E%3Cpath%20d%3D%22M0%2030c4-16%2018-16%2022-6%204-14%2026-12%2026%204%2012%200%2012%2016%200%2016H6C-4%2044-4%2032%200%2030z%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%2890%20420%29%22%3E%3Cpath%20d%3D%22M0%2030l8-24%2012%2014%2010-20%2010%2020%2012-14%208%2024z%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%20%3Cpath%20d%3D%22M230%20440c20%2010%2040-10%2060%200m-8-8l8%208-8%208%22%20stroke%3D%22%233d5afe%22/%3E%20%3Cg%20transform%3D%22translate%28470%20440%29%22%3E%3Cpath%20d%3D%22M10%200v20M0%2010h20%22%20stroke%3D%22%23ff9cc2%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28470%2030%29%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%2820%20200%29%22%3E%3Cpath%20d%3D%22M6%200v12M0%206h12%22/%3E%3C/g%3E%20%3C/svg%3E") 0 0/520px 520px}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:17px/1.65 "Shantell Sans","Comic Sans MS",cursive;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:18px max(4vw,16px) 60px}.wrap.narrow{max-width:780px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.logo{font:400 40px/1 "Rubik Doodle Shadow",cursive;color:#17161c;text-decoration:none}.logo span{background:var(--yel);padding:0 10px 4px;border-radius:12px;display:inline-block;transform:rotate(-2deg)}
+.crumbs{font-size:14px;color:var(--soft);margin:6px 0 18px}.crumbs a{color:var(--soft)}
+h1,h2{font-family:"Rubik Doodle Shadow","Shantell Sans",cursive;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5.5vw,52px);margin-bottom:12px;text-wrap:balance}
+h2{font-size:clamp(25px,3.6vw,32px);margin:36px 0 10px}
+.lead{font-size:19px;font-weight:600;margin:0 0 22px}.byline{color:var(--soft);font-size:14px;margin:-4px 0 18px}
+a{color:var(--ink);text-decoration:underline wavy var(--pink);text-underline-offset:3px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:2.4px solid #17161c;background:#17161c;color:#fff;border-radius:14px;padding:10px 18px;min-height:46px;font-weight:800;text-decoration:none;box-shadow:3px 3px 0 var(--blue)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.card{position:relative;background:var(--card);border:2.6px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:22px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:10px}
+.fields{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input,select{font:inherit;font-size:16px;border:2.4px solid var(--ink);border-radius:12px;padding:9px 12px;min-height:46px;background:#fff;color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,a:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
+.result{background:var(--yel);border:2.4px solid var(--ink);border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.rl{margin:0;font-weight:800}.rn{font:400 clamp(44px,8vw,68px)/1.05 "Rubik Doodle Shadow",cursive;margin:4px 0;white-space:nowrap}.rs{margin:0 0 12px;font-weight:700}
+.sum{list-style:none;margin:0 0 16px;padding:0;font-size:15px}.sum li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:2px dashed rgba(0,0,0,.2)}.sum li.tot{border:0;border-top:3px solid var(--ink);font-weight:800}
+.go{margin-top:auto}
+.prose{max-width:760px}.prose p,.prose li{margin:0 0 12px}.prose ul,.prose ol{padding-left:22px}
+.formula{padding:12px 16px;border:2.4px solid var(--ink);border-radius:14px;background:#fff;font-weight:600}
+.tablewrap{overflow-x:auto;border:2.4px solid var(--ink);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 12px;text-align:right;white-space:nowrap;border-bottom:1.5px solid var(--dot)}th:first-child,td:first-child{text-align:left}th{background:#f3f3f3}
+.faq details{border-bottom:2px dashed var(--dot);padding:10px 0}.faq summary{cursor:pointer;font-weight:800}.faq details p{margin:8px 0 0;color:var(--soft)}
+.foot{margin-top:40px;text-align:center;font-size:15px;color:var(--soft)}.small{font-size:13px}
+@media(max-width:720px){.calc{grid-template-columns:minmax(0,1fr)}.logo{font-size:34px}}
+</style>
+<script>
+/* PostHog product analytics: anonymous, no autocapture, no session recording, no amounts sent */
+window.STASH_PH={key:"phc_mNjnKV3cbbGQvDPwQPN39SBM7qzvoGvC32exqiyqH459",host:"https://us.i.posthog.com"}; // paste the project key (phc_...) and region host here
+if(STASH_PH.key){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset get_distinct_id alias set_config".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init(STASH_PH.key,{api_host:STASH_PH.host,person_profiles:"identified_only",autocapture:false,disable_session_recording:true,capture_pageview:true,capture_pageleave:true,persistence:"localStorage",mask_all_text:true,mask_all_element_attributes:true,ip:false});}
+</script>
+
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="/"><span>stash.</span></a><a class="btn sm" href="/?utm_source=calculator">Open the app</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">stash.</a> › Daily spending calculator</nav>
+
+<h1>Daily spending limit calculator</h1>
+<p class="lead">How much can you spend per day without running short before salary day? Enter your numbers and get your daily limit, with bills, EMIs and savings already taken out.</p>
+
+<section class="card calc" aria-label="Calculator">
+  <div class="fields">
+    <label>Take-home salary (₹ per month)<input id="pay" type="number" inputmode="decimal" min="0" value="40000"></label>
+    <label>Bills, rent &amp; EMIs (₹ per month)<input id="bills" type="number" inputmode="decimal" min="0" value="15000"></label>
+    <label>Savings goal (₹ per month)<input id="save" type="number" inputmode="decimal" min="0" value="6000"></label>
+    <label>Already spent this cycle (₹)<input id="spent" type="number" inputmode="decimal" min="0" value="0"></label>
+    <label>Payday (day of month)<select id="day"></select></label>
+  </div>
+  <div class="result" aria-live="polite">
+    <p class="rl">You can spend</p>
+    <p class="rn" id="out">₹0</p>
+    <p class="rs" id="outSub"></p>
+    <ul class="sum" id="breakdown"></ul>
+    <a class="btn go" href="/?utm_source=calculator">Track this every day in stash. →</a>
+  </div>
+</section>
+
+<article class="prose">
+<h2>How the daily spending limit is calculated</h2>
+<p>Your bank balance tells you what's in your account, not what you can safely spend. Part of that money already belongs to your rent, EMIs, phone bill and the savings you promised yourself. The daily spending limit is what's left once those are set aside, spread evenly over the days until your next salary:</p>
+<p class="formula"><b>Daily limit</b> = (take-home salary − bills &amp; EMIs − savings − already spent) ÷ days left until payday</p>
+<p>This calculator counts the <b>actual</b> days until your payday (31 in some months, 28 in February, fewer if you're mid-month), instead of assuming every month has 30 days. That small difference changes your daily number by ₹20–₹50 on a typical salary.</p>
+
+<h2>Example daily limits for common salaries</h2>
+<p>Assuming a 30-day pay cycle, 35% of salary going to bills and EMIs, and 20% saved:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Take-home salary</th><th>Bills &amp; EMIs (35%)</th><th>Savings (20%)</th><th>Left to spend</th><th>Per day</th></tr></thead>
+<tbody id="examples"></tbody>
+</table></div>
+
+<h2>Why a daily limit works better than a monthly budget</h2>
+<p>A monthly budget of ₹15,000 feels huge on the 2nd and tiny on the 25th. A daily number is easier to feel at the moment you spend: ₹500 a day tells you instantly whether that ₹350 lunch is fine. It also makes overspending visible early. If you go over one day, the limit for every remaining day drops a little, which is a gentle nudge rather than a shock at month end.</p>
+<ul>
+<li><b>Save first, then spend.</b> Taking savings out before working out your limit is what makes savings actually happen.</li>
+<li><b>Count EMIs as bills.</b> They leave your account whether you like it or not, so they never belong in spending money.</li>
+<li><b>Recalculate after big days.</b> A wedding gift or a trip is fine. Just let the remaining days absorb it.</li>
+<li><b>Use pay cycles, not months.</b> If your salary lands on the 25th, your "month" runs from the 25th to the 24th.</li>
+</ul>
+
+<h2>Make it automatic with stash.</h2>
+<p><a href="/?utm_source=calculator">stash.</a> is a free app that does this maths for you every day. Log a spend in two taps and your daily limit updates instantly. It also tracks bills, separates planned savings from money you've actually put aside, and helps you bounce back after an expensive day. No sign-up, no bank login, and your data stays on your phone. Not sure why your salary disappears so fast? Read <a href="/run-out-of-money-before-payday">why you run out of money before payday</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq"><details><summary>How do I calculate how much I can spend per day?</summary><p>Subtract your monthly bills, EMIs and savings goal from your take-home salary, subtract anything already spent this pay cycle, then divide by the number of days left until your next payday.</p></details><details><summary>Should I divide my budget by 30 days?</summary><p>Only if your pay cycle is exactly 30 days. Months have 28 to 31 days, and if you start mid-month you have fewer days left. Dividing by the real number of days until payday gives a more accurate daily limit.</p></details><details><summary>Should savings come before or after my daily limit?</summary><p>Before. Take savings out first, then work out your daily limit from what's left. Saving whatever remains at the end of the month rarely works.</p></details><details><summary>Are EMIs counted as bills?</summary><p>Yes. EMIs, rent, insurance and subscriptions are fixed payments that leave your account regardless, so they should never be part of your spending money.</p></details><details><summary>What if I overspend one day?</summary><p>Recalculate. The extra is spread over the remaining days, so each day's limit drops slightly. That keeps your money lasting until payday.</p></details><details><summary>Is there an app that tracks my daily limit automatically?</summary><p>Yes. stash. is a free web app that recalculates your daily spending limit every time you log a spend, with no sign-up or bank login.</p></details></div>
+</article>
+
+<footer class="foot">
+  <p>Made by <a href="https://hardiksharma.in">Hardik Sharma</a> · <a href="/">stash. app</a> · <a href="/run-out-of-money-before-payday">Payday guide</a></p>
+  <p class="small">This calculator is for planning only and is not financial advice.</p>
+</footer>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>"₹"+Math.round(Math.max(0,n)).toLocaleString("en-IN");
+$("day").innerHTML=Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");$("day").value="1";
+function cycle(pd){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  const at=(y,m)=>new Date(y,m,Math.min(pd,new Date(y,m+1,0).getDate()));
+  let st=at(t.getFullYear(),t.getMonth());if(st>t)st=at(t.getFullYear(),t.getMonth()-1);
+  const nx=at(st.getFullYear(),st.getMonth()+1);return {left:Math.round((nx-t)/864e5),nx}}
+function calc(){
+  const pay=+$("pay").value||0,bills=+$("bills").value||0,save=+$("save").value||0,spent=+$("spent").value||0,c=cycle(+$("day").value||1);
+  const pool=pay-bills-save,rem=pool-spent,daily=c.left?rem/c.left:0;
+  const nd=c.nx.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  $("out").textContent=pool<0||rem<0?"₹0":fmt(daily)+" / day";
+  $("outSub").textContent=pay-bills<0?`Your bills are ${fmt(bills-pay)} more than your salary. That's an income gap, not a budgeting problem.`:pool<0?`Your savings goal is ${fmt(-pool)} more than what's left after bills. Try a smaller goal.`:rem<0?`You've spent ${fmt(-rem)} more than this cycle's spending money.`:`for the ${c.left} day${c.left>1?"s":""} until payday (${nd})`;
+  $("breakdown").innerHTML=[["Take-home salary",pay],["− Bills, rent & EMIs",bills],["− Savings, taken out first",save],["− Already spent",spent],["= Left to spend",rem]].map(([l,v],i)=>`<li${i===4?' class="tot"':""}><span>${l}</span><span>${fmt(v)}</span></li>`).join("");
+}
+document.querySelectorAll(".calc input,.calc select").forEach(el=>el.addEventListener("input",()=>{calc();if(!calc.t){calc.t=1;try{window.va&&va("event",{name:"Used calculator"});window.posthog&&posthog.capture&&posthog.capture("Used calculator")}catch(e){}}}));
+calc();
+$("examples").innerHTML=[20000,30000,40000,50000,75000,100000].map(p=>{const b=p*.35,s=p*.2,l=p-b-s;return `<tr><td>${fmt(p)}</td><td>${fmt(b)}</td><td>${fmt(s)}</td><td>${fmt(l)}</td><td><b>${fmt(l/30)}</b></td></tr>`}).join("");
+}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
