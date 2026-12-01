@@ -211,6 +211,8 @@ input[type=range]{padding:0;border:0;accent-color:var(--blue)}
   .wpriv{font-size:13px;align-items:flex-start}.wpriv svg{width:24px;height:24px}
 }
 @media(max-width:340px){.feats{grid-template-columns:minmax(0,1fr)}.feat{flex-direction:row}}
+.linkb{background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--ink);text-decoration:underline wavy var(--pink);cursor:pointer}
+.filebtn{position:relative;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.sheet,.bits,.disp.shake{animation:none}.btn,.toast,.icon{transition:none}}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}}
@@ -316,6 +318,7 @@ if(STASH_PH.key){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.
     <div class="calc" id="sCalc"></div>
     <div class="row"><button class="btn" id="saveSetup">Show me my number</button><button class="btn ghost" id="cancelSetup">Cancel</button></div>
     <p class="hint" id="exHint">The numbers above are an example. Swap in yours.</p>
+    <p class="hint" id="restoreHint" style="margin-top:12px">Switching from another browser or phone? <button class="linkb" id="restoreLink">Restore your backup</button></p>
   </div>
 </section>
 
@@ -370,6 +373,12 @@ if(STASH_PH.key){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.
     <div class="card"><h2>Bills before payday</h2><div id="bills"></div><p class="hint" id="billSum"></p></div>
     <div class="card"><h2>Where it went</h2><div id="cats"></div><ul class="log" id="log"></ul></div>
   </section>
+  <section class="card" id="dataCard" style="margin-bottom:22px">
+    <h2>Your data</h2>
+    <p style="margin:0 0 12px">Everything is saved only on this device. Back it up before you switch browsers or phones, then restore it there in seconds.</p>
+    <div class="row"><button class="btn sm" id="bkDownload">Download backup</button><button class="btn ghost sm" id="bkCopy">Copy backup code</button><button class="btn ghost sm" id="bkRestore">Restore backup</button></div>
+    <p class="hint" id="bkLast"></p>
+  </section>
   <p style="text-align:center;margin-top:10px"><button class="btn ghost" id="editBtn">Edit my money setup</button></p>
   <p class="note" id="saveNote"></p>
 </main>
@@ -412,7 +421,7 @@ if(STASH_PH.key){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.
       </div>
     </div>
   </div>
-  <p class="made">© 2026 stash. Made with chai. Your money data never leaves your phone. · v1.8 · <button id="showInstall">How to install</button></p>
+  <p class="made">© 2026 stash. Made with chai. Your money data never leaves your phone. · v1.9 · <button id="showInstall">How to install</button></p>
 </footer>
 </div>
 
@@ -436,6 +445,17 @@ if(STASH_PH.key){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.
   </div>
 </div>
 <div class="card y hide" id="iosHint" style="position:fixed;left:12px;right:12px;bottom:100px;z-index:8;max-width:460px;margin:0 auto"><b>Keep stash. on your home screen:</b> tap Share in Safari, then "Add to Home Screen". <button class="x" id="iosX" aria-label="Close" style="position:absolute;top:4px;right:4px">×</button></div>
+<div class="veil hide" id="rVeil">
+  <div class="card sheet" role="dialog" aria-modal="true" aria-labelledby="rTitle2">
+    <button class="x shx" id="rX" aria-label="Close">×</button>
+    <p class="shtitle" id="rTitle2" style="margin-bottom:10px">Restore your backup</p>
+    <p style="margin:0 0 12px">Pick the backup file you downloaded, or paste your backup code.</p>
+    <span class="btn ghost filebtn" style="display:inline-flex;margin-bottom:12px">Choose backup file<input type="file" id="rFile" accept=".json,application/json" aria-label="Backup file"></span>
+    <textarea id="rCode" placeholder="…or paste your backup code (starts with STASH1:)" style="width:100%;min-height:96px;font:inherit;font-size:16px;border:2.4px solid var(--ink);border-radius:14px;padding:10px;background:var(--card);color:var(--ink)"></textarea>
+    <div id="rMsg" class="res hide"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="rGo">Restore</button><button class="btn ghost" id="rCancel">Cancel</button></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="undo">Undo</button></div>
 
 <script>
@@ -501,6 +521,10 @@ try{const sa=matchMedia("(display-mode: standalone)").matches||navigator.standal
 }catch(e){}
 
 /* ---------- pay cycle ---------- */
+function cycleFor(pd){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  const at=(y,m)=>new Date(y,m,Math.min(pd,new Date(y,m+1,0).getDate()));
+  let st=at(t.getFullYear(),t.getMonth());if(st>t)st=at(t.getFullYear(),t.getMonth()-1);
+  const nx=at(st.getFullYear(),st.getMonth()+1);return {len:Math.round((nx-st)/DAY),left:Math.round((nx-t)/DAY),nx}}
 function payDate(y,m){const dim=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(S.payday,dim))}
 function cycle(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
   let st=payDate(t.getFullYear(),t.getMonth());if(st>t)st=payDate(t.getFullYear(),t.getMonth()-1);
@@ -552,7 +576,7 @@ function setupCalc(){const inc=+draft.pay||0,bills=sum(draft.bills),T=Math.max(0
   const el=$("sCalc");el.classList.toggle("bad",pool<0);
   el.innerHTML=ab<0?`Your bills are ${esc(m(-ab))} more than your pay. That's an income gap, not a budgeting problem. stash. will show you the gap honestly instead of a daily limit that can't work.`
    :pool<0?`After bills you have ${esc(m(ab))}, so saving ${esc(m(T))} won't fit. Try a smaller savings amount.`
-   :`Pay ${esc(m(inc))} − bills ${esc(m(bills))} − savings ${esc(m(T))} = <b>${esc(m(pool))}</b> to spend this cycle, about <b>${esc(m(pool/30))} a day</b>.`}
+   :(()=>{const cy=cycleFor(+draft.payday||1);return `Pay ${esc(m(inc))} − bills ${esc(m(bills))} − savings ${esc(m(T))} = <b>${esc(m(pool))}</b> to spend this cycle, about <b>${esc(m(pool/cy.left))} a day</b> for the ${cy.left} day${cy.left>1?"s":""} till payday (${esc(fmt(cy.nx))}).`})()}
 function openSetup(){$("whatis").classList.toggle("hide",!!S.setup);const ck0=cycle().ck;draft=JSON.parse(JSON.stringify({pay:S.inc[ck0]?S.inc[ck0].a:S.pay,payday:S.payday,cur:S.cur,saveAmt:S.saveAmt!=null?S.saveAmt:Math.round(S.pay*S.savePct/100),bills:S.bills}));drawSetup();
   $("cancelSetup").classList.toggle("hide",!S.setup);$("exHint").classList.toggle("hide",S.setup);$("setup").classList.remove("hide");$("dash").classList.add("hide");$("fab").classList.add("hide");window.scrollTo(0,0)}
 $("setup").addEventListener("input",e=>{const t=e.target;
@@ -622,11 +646,13 @@ function render(){
   k.unpaid.filter(b=>due(b,c)<=c.t).forEach(b=>N.push(["bill",`Was ${b.n} (${money(b.a)}) paid? It was due ${key(due(b,c))===k.tk?"today":"on "+fmt(due(b,c))}.`,[["Yes, paid","paid:"+b.id]]]));
   if(k.T-k.moved>0&&S.inc[k.ck])N.push(["save",`${money(k.T-k.moved)} of savings is still sitting in your account. Move it now so it's really saved, not just planned.`,[["I moved it","moveAll"],["Moved a different amount","moveDiff"]]]);
   const lastAct=Math.max(S.setupAt||0,S.quiet||0,S.bal?S.bal.at:0,...S.tx.map(t=>t.t));const quiet=Math.floor((now-lastAct)/DAY);
+  if(S.tx.length>=10&&(!S.lastBackup||now-S.lastBackup>14*DAY))N.push(["save",`You've logged ${S.tx.length} spends. Back them up so a new phone or browser doesn't wipe them.`,[["Download backup","backup"]]]);
   if(quiet>=2)N.push(["quiet",`Nothing logged for ${quiet} days. Welcome back! Did you spend nothing, or did some slip by?`,[["Nothing spent","quiet"],["Check my bank balance","bal"]]]);
   else if(!S.bal)N.push(["bal","Add your bank balance once. I'll compare it with your plan and catch anything you forgot to log, so you don't have to log everything.",[["Add balance","bal"]]]);
   else if(k.syncAge>7)N.push(["bal",`Your balance check is ${k.syncAge} days old. A 5-second update catches missed spends.`,[["Update balance","bal"]]]);
   $("nudges").innerHTML=N.length?N.map(([ic,t,bs])=>`<div class="nudge">${svgI(NICON[ic])}<div><p>${esc(t)}</p><div class="row">${bs.map(([l,a],i)=>`<button class="btn sm ${i?"ghost":""}" data-a="${esc(a)}">${esc(l)}</button>`).join("")}</div></div></div>`).join("")
     :`<div class="ok">${svgI(NICON.ok).replace("<svg","<svg style='width:28px;height:28px'")}All caught up. Nothing missing.</div>`;
+  $("bkLast").textContent=S.lastBackup?`Last backup: ${fmt(new Date(S.lastBackup))}.`:"No backup yet.";
   // savings
   $("svPlan").textContent=money(k.T);$("svDone").textContent=money(k.moved);
   const r=k.T?Math.min(1,k.moved/k.T):0;$("svBar").style.width=r*100+"%";$("svBar").style.borderRightWidth=r?"2.4px":"0";
@@ -660,6 +686,7 @@ $("nudges").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if
   else if(a==="moveDiff")return openSheet("move");
   else if(a==="quiet"){S.quiet=Date.now();toast("Nice, a few no-spend days!")}
   else if(a==="bal")return openSheet("bal");
+  else if(a==="backup")return $("bkDownload").click();
   persist();render()});
 $("svBtn").onclick=()=>openSheet("move");
 $("bills").addEventListener("click",e=>{const b=e.target.closest("[data-bill]");if(!b)return;const f=S.bills.find(x=>x.id===b.dataset.bill),ck=cycle().ck;
@@ -762,6 +789,36 @@ setCollapsed(narrow.matches);$("instHow").onclick=()=>setCollapsed(!$("install")
 $("instX").onclick=()=>{$("install").classList.add("hide");try{localStorage.setItem("stash-install-hide","1")}catch(e){}toast("Hidden. Tap \"How to install\" at the bottom to bring it back.")};
 $("showInstall").onclick=()=>{$("install").classList.remove("hide");setCollapsed(false);try{localStorage.removeItem("stash-install-hide")}catch(e){}$("install").scrollIntoView({behavior:"smooth",block:"start"})};
 if(standalone)$("showInstall").classList.add("hide");
+
+/* ---------- backup & restore ---------- */
+const enc=o=>"STASH1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=c=>JSON.parse(decodeURIComponent(escape(atob(c.trim().replace(/^STASH1:/,"").replace(/\s+/g,"")))));
+function backupObj(){return {app:"stash",v:2,exportedAt:new Date().toISOString(),data:S}}
+function markBackup(){S.lastBackup=Date.now();persist();render()}
+$("bkDownload").onclick=()=>{try{const blob=new Blob([JSON.stringify(backupObj(),null,1)],{type:"application/json"});const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=`stash-backup-${key(new Date())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  markBackup();track("Backup downloaded");toast("Backup downloaded. Keep it somewhere safe.")}catch(e){toast("Couldn't download here. Use Copy backup code instead.")}};
+$("bkCopy").onclick=async()=>{const code=enc(backupObj());try{await navigator.clipboard.writeText(code);markBackup();track("Backup copied");toast("Backup code copied. Paste it somewhere safe, like your notes.")}
+  catch(e){$("rCode").value=code;openRestore(true)}};
+function openRestore(showCode){$("rMsg").classList.add("hide");$("rFile").value="";if(!showCode)$("rCode").value="";
+  $("rTitle2").textContent=showCode?"Your backup code":"Restore your backup";$("rGo").classList.toggle("hide",!!showCode);
+  if(showCode){$("rMsg").textContent="Copy this code and keep it safe. Paste it on your new browser or phone to restore.";$("rMsg").classList.remove("hide")}
+  $("rVeil").classList.remove("hide")}
+const closeRestore=()=>$("rVeil").classList.add("hide");
+$("bkRestore").onclick=()=>openRestore();$("restoreLink").onclick=()=>openRestore();
+$("rX").onclick=closeRestore;$("rCancel").onclick=closeRestore;
+$("rVeil").addEventListener("click",e=>{if(e.target===$("rVeil"))closeRestore()});
+$("rFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("rCode").value=String(r.result)};r.readAsText(f)};
+let pendingRestore=null;
+$("rGo").onclick=()=>{const raw=$("rCode").value.trim();const msg=$("rMsg");msg.classList.remove("hide");
+  if(!raw){msg.textContent="Choose a backup file or paste your code first.";return}
+  let o;try{o=raw.startsWith("{")?JSON.parse(raw):dec(raw)}catch(e){msg.textContent="That doesn't look like a stash. backup. Check you copied the whole code.";return}
+  const d=o&&o.app==="stash"?o.data:o;if(!d||typeof d!=="object"||!(d.setup!==undefined||d.tx)){msg.textContent="That doesn't look like a stash. backup.";return}
+  if(!pendingRestore&&S.setup&&S.tx.length){pendingRestore=d;msg.innerHTML=`This will replace what's on this device (${S.tx.length} spends) with the backup${o.exportedAt?` from ${esc(fmt(new Date(o.exportedAt)))}`:""}. Tap Restore again to confirm.`;return}
+  const data=pendingRestore||d;pendingRestore=null;
+  S=Object.assign(JSON.parse(JSON.stringify(EXAMPLE)),migrate(data));S.setup=true;persist();flush();closeRestore();track("Backup restored");route();
+  toast(`Restored. ${S.tx.length} spend${S.tx.length===1?"":"s"} and your setup are back.`)};
+$("rCode").addEventListener("input",()=>{pendingRestore=null});
 
 function route(){if(!S.setup){openSetup();return}$("whatis").classList.add("hide");$("setup").classList.add("hide");$("dash").classList.remove("hide");$("fab").classList.remove("hide");render()}
 route();
