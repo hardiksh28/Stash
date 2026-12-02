@@ -1,7 +1,7 @@
 # stash. growth log
 
 Goal: 100+ genuine organic Google impressions per day, then 1,000+, turning visitors into real daily users.
-Site: https://stash-sigma-bice.vercel.app (move to a custom domain soon, see Pending)
+Site: https://stashmoney.vercel.app (free Vercel subdomain, switched 3 Dec 2026; old stash-sigma-bice.vercel.app redirects here)
 Budget: zero. No ads, no bots, no fake engagement.
 
 Every growth session: read this file, review the numbers, do the highest-impact tasks, update this file.
@@ -137,11 +137,11 @@ Use only on threads where someone asks how to stop running out before payday. Ch
 >
 > Then the rule is just: if I go over today, tomorrow's number shrinks a bit. If I spend nothing, it grows. One big day doesn't wreck the month, it just spreads out.
 >
-> I ended up building a free calculator for this because I kept doing it on my phone's notes app: stash-sigma-bice.vercel.app/safe-to-spend-calculator (no sign-up, nothing saved on a server). But honestly a notes app works too.
+> I ended up building a free calculator for this because I kept doing it on my phone's notes app: stashmoney.vercel.app/safe-to-spend-calculator (no sign-up, nothing saved on a server). But honestly a notes app works too.
 
 ### r/InternetIsBeautiful post
 Title: `A free 30-day no-spend challenge tracker. Tap a day, get a star, see what you saved. No sign-up, saves in your browser.`
-Link: https://stash-sigma-bice.vercel.app/no-spend-challenge
+Link: https://stashmoney.vercel.app/no-spend-challenge
 
 ### r/SideProject / Indie Hackers post
 Title: `I built a budgeting app with no sign-up, no bank login and one number. 7 people used it in week one. Here's what I learned.`
@@ -156,7 +156,7 @@ Title: `I built a budgeting app with no sign-up, no bank login and one number. 7
 >
 > Week one: 30 visitors, 7 finished setup, 0 logged a spend. That last number is the real lesson. Setup works, the daily habit doesn't yet. Next I'm adding no-spend streaks and a simple spent vs not-spent chart.
 >
-> It's free: stash-sigma-bice.vercel.app. I'd love brutal feedback on why you'd stop using it.
+> It's free: stashmoney.vercel.app. I'd love brutal feedback on why you'd stop using it.
 
 ### Show HN
 Title: `Show HN: Stash – a daily spending number that counts real days to payday`
@@ -172,7 +172,7 @@ Title: `Show HN: Stash – a daily spending number that counts real days to payd
 2. `(paycheck − bills due before payday − savings − already spent) ÷ actual days until payday. that's what's safe to spend today.`
 3. `example: 1,800 every 2 weeks, 900 bills, 150 saved = 750. divide by 14 days, not 30. that's 53/day, not 25/day. huge difference.`
 4. `the magic part: overspend today and tomorrow's number shrinks a little. spend nothing and it grows. one expensive night doesn't ruin the month.`
-5. `I made a free calculator for it, no sign-up: stash-sigma-bice.vercel.app/safe-to-spend-calculator`
+5. `I made a free calculator for it, no sign-up: stashmoney.vercel.app/safe-to-spend-calculator`
 
 ### LinkedIn post (Hardik)
 > My first salary felt huge on day one and vanished by the 20th. Not because I was reckless, but because my bank balance included rent, bills and savings that were never really mine to spend.
@@ -181,7 +181,7 @@ Title: `Show HN: Stash – a daily spending number that counts real days to payd
 >
 > Week one: 30 people tried it, 7 set it up. The honest lesson: setting a budget is easy, the daily habit is hard. That's what I'm building next.
 >
-> If you're in your first job, try it and tell me what's confusing: stash-sigma-bice.vercel.app
+> If you're in your first job, try it and tell me what's confusing: stashmoney.vercel.app
 
 ### Directory copy (AlternativeTo, Peerlist, Uneed, Microlaunch, SaaSHub, Product Hunt)
 - Name: stash.
@@ -192,7 +192,7 @@ Title: `Show HN: Stash – a daily spending number that counts real days to payd
 - Tags: free, no sign-up, privacy, PWA, budgeting, daily budget
 
 ### Outreach message (for newsletter writers or bloggers who list free money tools)
-> Hi NAME, I read your post on LINK and liked the point about POINT. I built a small free tool that might fit a future list: a safe-to-spend calculator that counts the real days until payday instead of 30 (stash-sigma-bice.vercel.app/safe-to-spend-calculator). No sign-up or tracking of amounts. No worries at all if it's not a fit. Hardik
+> Hi NAME, I read your post on LINK and liked the point about POINT. I built a small free tool that might fit a future list: a safe-to-spend calculator that counts the real days until payday instead of 30 (stashmoney.vercel.app/safe-to-spend-calculator). No sign-up or tracking of amounts. No worries at all if it's not a fit. Hardik
 
 ## 8. Experiments log
 
@@ -208,8 +208,8 @@ Title: `Show HN: Stash – a daily spending number that counts real days to payd
 
 - [ ] Google Search Console HTML tag (biggest blocker for measuring Google)
 - [ ] Bing Webmaster Tools import
-- [ ] Open IndexNow link once: https://api.indexnow.org/indexnow?url=https://stash-sigma-bice.vercel.app/safe-to-spend-calculator&key=ea711395de278d03cfae30643cc36554
-- [ ] Decide and buy a custom domain
+- [ ] Open IndexNow link once: https://api.indexnow.org/indexnow?url=https://stashmoney.vercel.app/safe-to-spend-calculator&key=ea711395de278d03cfae30643cc36554
+- [x] Free domain: moved to stashmoney.vercel.app (3 Dec). Old address redirects. Make the redirect 308 in Vercel
 - [ ] Approve and post the drafts above
 
 ## 10. Future opportunities

@@ -10,13 +10,13 @@ Made by Hardik Sharma (https://hardiksharma.in).
 - Planned savings only count once they are actually moved. An income shortfall is treated as an income gap, not a budgeting failure.
 
 ## Free tools
-- [Safe-to-spend calculator](https://stash-sigma-bice.vercel.app/safe-to-spend-calculator): daily safe-to-spend amount for weekly, biweekly or monthly pay, any currency.
-- [Daily spending limit calculator (India)](https://stash-sigma-bice.vercel.app/daily-spending-calculator): salary, bills, EMIs and savings in rupees.
-- [No-spend challenge tracker](https://stash-sigma-bice.vercel.app/no-spend-challenge): 30-day tracker with streaks and savings estimate.
+- [Safe-to-spend calculator](https://stashmoney.vercel.app/safe-to-spend-calculator): daily safe-to-spend amount for weekly, biweekly or monthly pay, any currency.
+- [Daily spending limit calculator (India)](https://stashmoney.vercel.app/daily-spending-calculator): salary, bills, EMIs and savings in rupees.
+- [No-spend challenge tracker](https://stashmoney.vercel.app/no-spend-challenge): 30-day tracker with streaks and savings estimate.
 
 ## Guides
-- [Why you run out of money before payday](https://stash-sigma-bice.vercel.app/run-out-of-money-before-payday)
-- [Free YNAB alternative with no bank login](https://stash-sigma-bice.vercel.app/ynab-alternative)
+- [Why you run out of money before payday](https://stashmoney.vercel.app/run-out-of-money-before-payday)
+- [Free YNAB alternative with no bank login](https://stashmoney.vercel.app/ynab-alternative)
 
 ## App
-- [Open stash.](https://stash-sigma-bice.vercel.app/)
+- [Open stash.](https://stashmoney.vercel.app/)
