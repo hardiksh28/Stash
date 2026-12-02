@@ -1,92 +1,102 @@
 {
- "headers": [
-  {
-   "source": "/",
-   "headers": [
+  "headers": [
     {
-     "key": "Cache-Control",
-     "value": "no-cache"
-    }
-   ]
-  },
-  {
-   "source": "/index.html",
-   "headers": [
-    {
-     "key": "Cache-Control",
-     "value": "no-cache"
-    }
-   ]
-  },
-  {
-   "source": "/sw.js",
-   "headers": [
-    {
-     "key": "Cache-Control",
-     "value": "no-cache"
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
     },
     {
-     "key": "Service-Worker-Allowed",
-     "value": "/"
-    }
-   ]
-  },
-  {
-   "source": "/manifest.webmanifest",
-   "headers": [
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
     {
-     "key": "Content-Type",
-     "value": "application/manifest+json"
-    }
-   ]
-  },
-  {
-   "source": "/sitemap.xml",
-   "headers": [
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
     {
-     "key": "Content-Type",
-     "value": "application/xml; charset=utf-8"
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        }
+      ]
     }
-   ]
-  }
- ],
- "redirects": [
-  {
-   "source": "/x",
-   "destination": "/?utm_source=x&utm_campaign=launch",
-   "permanent": false
-  },
-  {
-   "source": "/ig",
-   "destination": "/?utm_source=instagram&utm_campaign=launch",
-   "permanent": false
-  },
-  {
-   "source": "/story",
-   "destination": "/?utm_source=ig_story&utm_campaign=launch",
-   "permanent": false
-  },
-  {
-   "source": "/yt",
-   "destination": "/?utm_source=youtube&utm_campaign=launch",
-   "permanent": false
-  },
-  {
-   "source": "/li",
-   "destination": "/?utm_source=linkedin&utm_campaign=launch",
-   "permanent": false
-  },
-  {
-   "source": "/wa",
-   "destination": "/?utm_source=whatsapp&utm_campaign=launch",
-   "permanent": false
-  },
-  {
-   "source": "/reddit",
-   "destination": "/?utm_source=reddit&utm_campaign=launch",
-   "permanent": false
-  }
- ],
- "cleanUrls": true,
- "trailingSlash": false
+  ],
+  "redirects": [
+    {
+      "source": "/x",
+      "destination": "/?utm_source=x&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/ig",
+      "destination": "/?utm_source=instagram&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/story",
+      "destination": "/?utm_source=ig_story&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/yt",
+      "destination": "/?utm_source=youtube&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/li",
+      "destination": "/?utm_source=linkedin&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/wa",
+      "destination": "/?utm_source=whatsapp&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/reddit",
+      "destination": "/?utm_source=reddit&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/GROWTH.md",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/GROWTH",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false
 }

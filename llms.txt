@@ -1,0 +1,22 @@
+# stash.
+
+> stash. is a free daily budgeting web app. You enter your take-home pay, payday, bills and savings once, and it shows one number: how much you can safely spend today until your next payday. No sign-up, no bank login, no subscription. Data stays in the user's browser. Works on iPhone and Android and can be added to the home screen.
+
+Made by Hardik Sharma (https://hardiksharma.in).
+
+## How it works
+- Bills and savings are taken out first; the rest is split across the real number of days until the next payday (not a fixed 30 days).
+- Logging a spend takes two taps and the daily limit updates instantly. Spending less raises later days; overspending lowers them slightly, so one expensive day does not ruin the month.
+- Planned savings only count once they are actually moved. An income shortfall is treated as an income gap, not a budgeting failure.
+
+## Free tools
+- [Safe-to-spend calculator](https://stash-sigma-bice.vercel.app/safe-to-spend-calculator): daily safe-to-spend amount for weekly, biweekly or monthly pay, any currency.
+- [Daily spending limit calculator (India)](https://stash-sigma-bice.vercel.app/daily-spending-calculator): salary, bills, EMIs and savings in rupees.
+- [No-spend challenge tracker](https://stash-sigma-bice.vercel.app/no-spend-challenge): 30-day tracker with streaks and savings estimate.
+
+## Guides
+- [Why you run out of money before payday](https://stash-sigma-bice.vercel.app/run-out-of-money-before-payday)
+- [Free YNAB alternative with no bank login](https://stash-sigma-bice.vercel.app/ynab-alternative)
+
+## App
+- [Open stash.](https://stash-sigma-bice.vercel.app/)

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safe to Spend Calculator: How Much Can I Spend Per Day Until Payday? | stash.</title>
+<meta name="description" content="Free safe-to-spend calculator. Enter your paycheck, bills, savings and next payday to see how much you can spend per day. Works for weekly, biweekly and monthly pay.">
+<link rel="canonical" href="https://stash-sigma-bice.vercel.app/safe-to-spend-calculator">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Hardik Sharma">
+<meta name="theme-color" content="#ffe14d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="stash.">
+<meta property="og:title" content="Safe to spend calculator: how much can I spend today?">
+<meta property="og:description" content="Paycheck minus bills minus savings, split over the days until payday. Free, instant, no sign-up.">
+<meta property="og:url" content="https://stash-sigma-bice.vercel.app/safe-to-spend-calculator">
+<meta property="og:image" content="https://stash-sigma-bice.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@hardikhs2806">
+<meta name="twitter:image" content="https://stash-sigma-bice.vercel.app/og.png">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Doodle+Shadow&family=Shantell+Sans:wght@400..800&display=swap" rel="stylesheet">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Safe to Spend Calculator", "url": "https://stash-sigma-bice.vercel.app/safe-to-spend-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Hardik Sharma", "url": "https://hardiksharma.in"}, "description": "Calculate how much you can safely spend per day until your next paycheck."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does safe to spend mean?", "acceptedAnswer": {"@type": "Answer", "text": "It's the money you can spend without touching bills, savings or anything already promised. It's your paycheck minus bills due before your next payday, minus savings, minus what you've already spent, divided by the days until you get paid again."}}, {"@type": "Question", "name": "How do I calculate my safe-to-spend amount per day?", "acceptedAnswer": {"@type": "Answer", "text": "Take this paycheck, subtract bills due before the next payday and the amount you want to save, subtract what you've already spent, then divide by the number of days until your next paycheck."}}, {"@type": "Question", "name": "Does this work if I'm paid biweekly or weekly?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pick your pay frequency and next payday. The calculator counts the real days left until that date, so it works for weekly, biweekly, twice-a-month and monthly pay."}}, {"@type": "Question", "name": "Why not just check my bank balance?", "acceptedAnswer": {"@type": "Answer", "text": "Your balance includes rent, bills and savings that are already spoken for. Spending against it makes you feel richer than you are, which is exactly how people run short before payday."}}, {"@type": "Question", "name": "What if I overspend one day?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing breaks. The extra gets spread over the remaining days, so each day's number drops a little. One expensive day doesn't ruin the whole pay period."}}, {"@type": "Question", "name": "Is there an app that does this every day?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. stash. is a free web app that keeps your safe-to-spend number updated as you log spending. No sign-up, no bank login, and your data stays on your phone."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "stash.", "item": "https://stash-sigma-bice.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Safe to spend calculator", "item": "https://stash-sigma-bice.vercel.app/safe-to-spend-calculator"}]}]</script>
+<style>
+:root{--bg:#fffdf5;--ink:#17161c;--soft:#4d4a57;--dot:#d9d4c4;--card:#fff;--yel:#ffe14d;--pink:#ff9cc2;--blue:#3d5afe;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22520%22%20height%3D%22520%22%20viewBox%3D%220%200%20520%20520%22%20fill%3D%22none%22%20stroke%3D%22%2317161c%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cg%20transform%3D%22translate%2840%2040%29%20rotate%28-12%29%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%2220%22%20fill%3D%22%23ffe14d%22/%3E%3Cpath%20d%3D%22M14%2012h16M14%2019h16M20%2012c8%200%208%2012%200%2012h-5l12%2011%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28200%2030%29%22%3E%3Cpath%20d%3D%22M20%202l5%2013%2014%201-11%209%204%2014-12-8-12%208%204-14-11-9%2014-1z%22%20fill%3D%22%23ff9cc2%22/%3E%3C/g%3E%20%3Cpath%20d%3D%22M330%2060c10-14%2020%2014%2030%200s20%2014%2030%200%2020%2014%2030%200%22%20stroke%3D%22%233d5afe%22/%3E%20%3Cg%20transform%3D%22translate%28440%20120%29%20rotate%2810%29%22%3E%3Cpath%20d%3D%22M20%2036C-6%2018%204-2%2020%2010%2036-2%2046%2018%2020%2036z%22%20fill%3D%22%23ff9cc2%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28120%20150%29%20rotate%288%29%22%3E%3Cpath%20d%3D%22M22%200L6%2024h12l-6%2020%2020-28H20z%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28270%20170%29%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2264%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23d8f5b8%22%20transform%3D%22rotate%28-8%29%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2214%22%20r%3D%228%22%20transform%3D%22rotate%28-8%29%22/%3E%3Cpath%20d%3D%22M6%206h6M50%2026h6%22%20transform%3D%22rotate%28-8%29%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28410%20260%29%22%3E%3Cpath%20d%3D%22M14%200v28M0%2014h28M4%204l20%2020M24%204L4%2024%22%20stroke%3D%22%233d5afe%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%2830%20280%29%22%3E%3Cpath%20d%3D%22M20%2050V24M20%2030c-14%200-18-12-18-20%2012%200%2018%208%2018%2020zM20%2026c0-12%208-20%2020-20%200%2010-6%2020-20%2020z%22%20fill%3D%22%239be15d%22/%3E%3Cpath%20d%3D%22M6%2050h28%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28170%20300%29%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%2220%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2218%22%20r%3D%221.5%22%20fill%3D%22%2317161c%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2218%22%20r%3D%221.5%22%20fill%3D%22%2317161c%22/%3E%3Cpath%20d%3D%22M12%2027c5%207%2015%207%2020%200%22/%3E%3C/g%3E%20%3Cpath%20d%3D%22M300%20330c-20-30%2040-40%2030-10s-40%2020-30-10%22%20stroke%3D%22%23ff9cc2%22/%3E%20%3Cg%20transform%3D%22translate%28360%20380%29%20rotate%28-6%29%22%3E%3Cpath%20d%3D%22M0%2030c4-16%2018-16%2022-6%204-14%2026-12%2026%204%2012%200%2012%2016%200%2016H6C-4%2044-4%2032%200%2030z%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%2890%20420%29%22%3E%3Cpath%20d%3D%22M0%2030l8-24%2012%2014%2010-20%2010%2020%2012-14%208%2024z%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%20%3Cpath%20d%3D%22M230%20440c20%2010%2040-10%2060%200m-8-8l8%208-8%208%22%20stroke%3D%22%233d5afe%22/%3E%20%3Cg%20transform%3D%22translate%28470%20440%29%22%3E%3Cpath%20d%3D%22M10%200v20M0%2010h20%22%20stroke%3D%22%23ff9cc2%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%28470%2030%29%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226%22%20fill%3D%22%23ffe14d%22/%3E%3C/g%3E%20%3Cg%20transform%3D%22translate%2820%20200%29%22%3E%3Cpath%20d%3D%22M6%200v12M0%206h12%22/%3E%3C/g%3E%20%3C/svg%3E") 0 0/520px 520px}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:17px/1.65 "Shantell Sans","Comic Sans MS",cursive;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:18px max(4vw,16px) 60px}.wrap.narrow{max-width:780px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.logo{font:400 40px/1 "Rubik Doodle Shadow",cursive;color:#17161c;text-decoration:none}.logo span{background:var(--yel);padding:0 10px 4px;border-radius:12px;display:inline-block;transform:rotate(-2deg)}
+.crumbs{font-size:14px;color:var(--soft);margin:6px 0 18px}.crumbs a{color:var(--soft)}
+h1,h2{font-family:"Rubik Doodle Shadow","Shantell Sans",cursive;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5.5vw,52px);margin-bottom:12px;text-wrap:balance}
+h2{font-size:clamp(25px,3.6vw,32px);margin:36px 0 10px}
+.lead{font-size:19px;font-weight:600;margin:0 0 22px}.byline{color:var(--soft);font-size:14px;margin:-4px 0 18px}
+a{color:var(--ink);text-decoration:underline wavy var(--pink);text-underline-offset:3px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:2.4px solid #17161c;background:#17161c;color:#fff;border-radius:14px;padding:10px 18px;min-height:46px;font-weight:800;text-decoration:none;box-shadow:3px 3px 0 var(--blue)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.card{position:relative;background:var(--card);border:2.6px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:22px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:10px}
+.fields{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input,select{font:inherit;font-size:16px;border:2.4px solid var(--ink);border-radius:12px;padding:9px 12px;min-height:46px;background:#fff;color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,a:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
+.result{background:var(--yel);border:2.4px solid var(--ink);border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.rl{margin:0;font-weight:800}.rn{font:400 clamp(44px,8vw,68px)/1.05 "Rubik Doodle Shadow",cursive;margin:4px 0;white-space:nowrap}.rs{margin:0 0 12px;font-weight:700}
+.sum{list-style:none;margin:0 0 16px;padding:0;font-size:15px}.sum li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:2px dashed rgba(0,0,0,.2)}.sum li.tot{border:0;border-top:3px solid var(--ink);font-weight:800}
+.go{margin-top:auto}
+.prose{max-width:760px}.prose p,.prose li{margin:0 0 12px}.prose ul,.prose ol{padding-left:22px}
+.formula{padding:12px 16px;border:2.4px solid var(--ink);border-radius:14px;background:#fff;font-weight:600}
+.tablewrap{overflow-x:auto;border:2.4px solid var(--ink);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 12px;text-align:right;white-space:nowrap;border-bottom:1.5px solid var(--dot)}th:first-child,td:first-child{text-align:left}th{background:#f3f3f3}
+.faq details{border-bottom:2px dashed var(--dot);padding:10px 0}.faq summary{cursor:pointer;font-weight:800}.faq details p{margin:8px 0 0;color:var(--soft)}
+.foot{margin-top:40px;text-align:center;font-size:15px;color:var(--soft)}.small{font-size:13px}
+@media(max-width:720px){.calc{grid-template-columns:minmax(0,1fr)}.logo{font-size:34px}}
+</style>
+<style>
+.tracker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+.day{aspect-ratio:1;border:2.4px solid var(--ink);border-radius:12px;background:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+.day.on{background:var(--yel)}.day.on::after{content:"★";margin-left:2px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.stat{background:#fff;border:2.4px solid var(--ink);border-radius:14px;padding:10px;text-align:center}.stat b{display:block;font:400 34px/1.1 "Rubik Doodle Shadow",cursive}
+.row2{display:flex;gap:10px;flex-wrap:wrap}.ghost{background:#fff;color:var(--ink)}
+.cmp td,.cmp th{white-space:normal;text-align:left}.yes{color:#2e7d32;font-weight:800}.no{color:#c62828;font-weight:800}
+@media(max-width:520px){.tracker{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<script>
+/* PostHog product analytics: anonymous, no autocapture, no session recording, no amounts sent */
+window.STASH_PH={key:"phc_mNjnKV3cbbGQvDPwQPN39SBM7qzvoGvC32exqiyqH459",host:"https://us.i.posthog.com"}; // paste the project key (phc_...) and region host here
+if(STASH_PH.key){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset get_distinct_id alias set_config".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init(STASH_PH.key,{api_host:STASH_PH.host,person_profiles:"identified_only",autocapture:false,disable_session_recording:true,capture_pageview:true,capture_pageleave:true,persistence:"localStorage",mask_all_text:true,mask_all_element_attributes:true,ip:false});}
+</script>
+
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="/"><span>stash.</span></a><a class="btn sm" href="/?utm_source=safe-to-spend">Open the app</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">stash.</a> › Safe to spend calculator</nav>
+<h1>Safe to spend calculator</h1>
+<p class="lead">How much can you actually spend today without coming up short before payday? Put in your paycheck and bills to get one daily number.</p>
+<section class="card calc" aria-label="Calculator">
+  <div class="fields">
+    <label>Currency<select id="cur"><option value="USD">$ US dollar</option><option value="EUR">€ Euro</option><option value="GBP">£ British pound</option><option value="CAD">$ Canadian dollar</option><option value="AUD">$ Australian dollar</option><option value="INR">₹ Indian rupee</option><option value="NGN">₦ Nigerian naira</option><option value="PHP">₱ Philippine peso</option><option value="BRL">R$ Brazilian real</option></select></label>
+    <label>This paycheck (take-home)<input id="pay" type="number" inputmode="decimal" min="0" value="1800"></label>
+    <label>How often are you paid?<select id="freq"><option value="7">Weekly</option><option value="14" selected>Every 2 weeks (biweekly)</option><option value="15">Twice a month</option><option value="30">Monthly</option></select></label>
+    <label>Bills due before next payday<input id="bills" type="number" inputmode="decimal" min="0" value="900"></label>
+    <label>Saving from this paycheck<input id="save" type="number" inputmode="decimal" min="0" value="150"></label>
+    <label>Already spent this pay period<input id="spent" type="number" inputmode="decimal" min="0" value="0"></label>
+    <label>Next payday<input id="next" type="date"></label>
+  </div>
+  <div class="result" aria-live="polite">
+    <p class="rl">Safe to spend</p>
+    <p class="rn" id="out">0</p>
+    <p class="rs" id="outSub"></p>
+    <ul class="sum" id="breakdown"></ul>
+    <a class="btn go" href="/?utm_source=safe-to-spend">Track this daily in stash. →</a>
+  </div>
+</section>
+<article class="prose">
+<h2>How safe to spend is calculated</h2>
+<p>Your bank balance shows everything in your account, including money that's already promised to rent, phone bills, subscriptions and savings. Safe to spend is what's left after all of that, spread evenly over the days until your next paycheck:</p>
+<p class="formula"><b>Safe to spend per day</b> = (paycheck − bills due before payday − savings − already spent) ÷ days until next payday</p>
+<p>It counts the real days until your next payday instead of assuming a 30-day month. On biweekly pay that difference is big: the same paycheck covers 14 days, not 30.</p>
+<h2>Examples for biweekly paychecks</h2>
+<p>Assuming 14 days between paychecks, half the paycheck going to bills, and 10% saved:</p>
+<div class="tablewrap"><table><thead><tr><th>Biweekly paycheck</th><th>Bills (50%)</th><th>Savings (10%)</th><th>Left to spend</th><th>Per day</th></tr></thead><tbody id="ex"></tbody></table></div>
+<h2>Why one daily number works</h2>
+<p>A budget spreadsheet tells you about last month. A daily number tells you about right now. If today's number is 31, you know instantly that a 12 coffee is fine and a 60 dinner means eating in tomorrow. When you overspend, tomorrow's number drops a little instead of the whole month falling apart.</p>
+<ul>
+<li><b>Take savings out first.</b> Saving "whatever's left" at the end rarely happens.</li>
+<li><b>Only count bills due before your next payday.</b> Later bills come out of the next paycheck.</li>
+<li><b>Count planned savings only when they're actually moved.</b> A goal you haven't transferred is still spendable money in your account.</li>
+<li><b>Try a few no-spend days.</b> Every day you spend nothing raises the number for the rest of the period. The <a href="/no-spend-challenge">no-spend challenge tracker</a> makes it a game.</li>
+</ul>
+<h2>Do it automatically with stash.</h2>
+<p><a href="/?utm_source=safe-to-spend">stash.</a> is a free app that keeps this number updated every day. Log a spend in two taps and your safe-to-spend amount recalculates. It runs in your browser on iPhone and Android, so there's nothing to download from an app store, no account and no bank login. Your data stays on your phone. If your money keeps disappearing before payday, read <a href="/run-out-of-money-before-payday">why it happens and how to fix it</a>.</p>
+<h2>Frequently asked questions</h2>
+<div class="faq"><details><summary>What does safe to spend mean?</summary><p>It's the money you can spend without touching bills, savings or anything already promised. It's your paycheck minus bills due before your next payday, minus savings, minus what you've already spent, divided by the days until you get paid again.</p></details><details><summary>How do I calculate my safe-to-spend amount per day?</summary><p>Take this paycheck, subtract bills due before the next payday and the amount you want to save, subtract what you've already spent, then divide by the number of days until your next paycheck.</p></details><details><summary>Does this work if I'm paid biweekly or weekly?</summary><p>Yes. Pick your pay frequency and next payday. The calculator counts the real days left until that date, so it works for weekly, biweekly, twice-a-month and monthly pay.</p></details><details><summary>Why not just check my bank balance?</summary><p>Your balance includes rent, bills and savings that are already spoken for. Spending against it makes you feel richer than you are, which is exactly how people run short before payday.</p></details><details><summary>What if I overspend one day?</summary><p>Nothing breaks. The extra gets spread over the remaining days, so each day's number drops a little. One expensive day doesn't ruin the whole pay period.</p></details><details><summary>Is there an app that does this every day?</summary><p>Yes. stash. is a free web app that keeps your safe-to-spend number updated as you log spending. No sign-up, no bank login, and your data stays on your phone.</p></details></div>
+</article>
+<footer class="foot">
+  <p><b>Free tools:</b> <a href="/safe-to-spend-calculator">Safe-to-spend calculator</a> · <a href="/daily-spending-calculator">Daily spending calculator (India)</a> · <a href="/no-spend-challenge">No-spend challenge tracker</a></p>
+  <p><a href="/run-out-of-money-before-payday">Why you run out before payday</a> · <a href="/ynab-alternative">Free YNAB alternative</a> · <a href="/">stash. app</a></p>
+  <p>Made by <a href="https://hardiksharma.in">Hardik Sharma</a></p>
+  <p class="small">For planning only, not financial advice.</p>
+</footer>
+</div>
+<script>
+{const $=id=>document.getElementById(id);const sym={USD:"$",EUR:"€",GBP:"£",CAD:"$",AUD:"$",INR:"₹",NGN:"₦",PHP:"₱",BRL:"R$"};
+const loc={INR:"en-IN"};const fmt=n=>sym[$("cur").value]+Math.round(Math.max(0,n)).toLocaleString(loc[$("cur").value]||"en-US");
+try{const c=(Intl.DateTimeFormat().resolvedOptions().locale||"").split("-")[1];const m={IN:"INR",GB:"GBP",CA:"CAD",AU:"AUD",NG:"NGN",PH:"PHP",BR:"BRL",DE:"EUR",FR:"EUR",ES:"EUR",IT:"EUR",NL:"EUR",IE:"EUR"};if(m[c])$("cur").value=m[c]}catch(e){}
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+function setNext(){const d=today();d.setDate(d.getDate()+(+$("freq").value||14));$("next").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+setNext();$("freq").addEventListener("change",setNext);
+function calc(){const pay=+$("pay").value||0,bills=+$("bills").value||0,save=+$("save").value||0,spent=+$("spent").value||0;
+ const p=$("next").value.split("-").map(Number);const nx=new Date(p[0],p[1]-1,p[2]);let left=Math.round((nx-today())/864e5);if(!(left>0))left=1;
+ const pool=pay-bills-save,rem=pool-spent;
+ $("out").textContent=rem<0?fmt(0):fmt(rem/left)+" / day";
+ $("outSub").textContent=pay<bills?"Your bills are more than this paycheck. That's an income gap, not a budgeting failure.":pool<0?"Your savings goal is more than what's left after bills. Try a smaller amount.":rem<0?"You've spent "+fmt(-rem)+" more than this period's spending money.":"for the "+left+" day"+(left>1?"s":"")+" until payday";
+ $("breakdown").innerHTML=[["Paycheck",pay],["− Bills before payday",bills],["− Savings, taken out first",save],["− Already spent",spent],["= Safe to spend",rem]].map(([l,v],i)=>`<li${i===4?' class="tot"':""}><span>${l}</span><span>${fmt(v)}</span></li>`).join("");
+ $("ex").innerHTML=[1200,1500,1800,2200,2800,3500].map(x=>{const b=x*.5,s=x*.1,l=x-b-s;return `<tr><td>${fmt(x)}</td><td>${fmt(b)}</td><td>${fmt(s)}</td><td>${fmt(l)}</td><td><b>${fmt(l/14)}</b></td></tr>`}).join("")}
+document.querySelectorAll(".calc input,.calc select").forEach(el=>el.addEventListener("input",()=>{calc();if(!calc.t){calc.t=1;stashTrack("Used safe-to-spend calculator")}}));calc();}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>function stashTrack(n){try{window.va&&va("event",{name:n});window.posthog&&posthog.capture&&posthog.capture(n)}catch(e){}}</script>
+</body>
+</html>
