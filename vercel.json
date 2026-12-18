@@ -95,6 +95,83 @@
       "source": "/GROWTH",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/safe-to-spend-calculator",
+      "has": [
+        {
+          "type": "host",
+          "value": "stash-sigma-bice.vercel.app"
+        }
+      ],
+      "destination": "https://stashmoney.vercel.app/safe-to-spend-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/daily-spending-calculator",
+      "has": [
+        {
+          "type": "host",
+          "value": "stash-sigma-bice.vercel.app"
+        }
+      ],
+      "destination": "https://stashmoney.vercel.app/daily-spending-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/no-spend-challenge",
+      "has": [
+        {
+          "type": "host",
+          "value": "stash-sigma-bice.vercel.app"
+        }
+      ],
+      "destination": "https://stashmoney.vercel.app/no-spend-challenge",
+      "permanent": true
+    },
+    {
+      "source": "/ynab-alternative",
+      "has": [
+        {
+          "type": "host",
+          "value": "stash-sigma-bice.vercel.app"
+        }
+      ],
+      "destination": "https://stashmoney.vercel.app/ynab-alternative",
+      "permanent": true
+    },
+    {
+      "source": "/run-out-of-money-before-payday",
+      "has": [
+        {
+          "type": "host",
+          "value": "stash-sigma-bice.vercel.app"
+        }
+      ],
+      "destination": "https://stashmoney.vercel.app/run-out-of-money-before-payday",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "stash-sigma-bice.vercel.app"
+        }
+      ],
+      "destination": "https://stashmoney.vercel.app/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "stash-sigma-bice.vercel.app"
+        }
+      ],
+      "destination": "https://stashmoney.vercel.app/llms.txt",
+      "permanent": true
     }
   ],
   "cleanUrls": true,
